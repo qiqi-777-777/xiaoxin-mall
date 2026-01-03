@@ -1,0 +1,892 @@
+﻿<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>娱乐推荐 - 小新商城</title>
+    <style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Microsoft YaHei', 'PingFang SC', sans-serif;
+    background: linear-gradient(135deg, #1a1a2e 0%, #16213e 50%, #0f0f23 100%);
+    color: #fff;
+    min-height: 100vh;
+}
+
+.container {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 20px;
+}
+
+/* 头部导航 */
+.header {
+    background: rgba(255,255,255,0.05);
+    backdrop-filter: blur(10px);
+    border-bottom: 1px solid rgba(255,255,255,0.1);
+    position: sticky;
+    top: 0;
+    z-index: 100;
+}
+
+.header .container {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    height: 70px;
+}
+
+.logo {
+    font-size: 24px;
+    font-weight: bold;
+    background: linear-gradient(90deg, #00d4ff, #7b2cbf);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+}
+
+.back-btn {
+    text-decoration: none;
+    color: #aaa;
+    font-size: 14px;
+    padding: 8px 16px;
+    border: 1px solid rgba(255,255,255,0.2);
+    border-radius: 20px;
+    transition: all 0.3s;
+    margin-right: 15px;
+}
+
+.back-btn:hover {
+    background: linear-gradient(90deg, #00d4ff, #7b2cbf);
+    color: #fff;
+    border-color: transparent;
+}
+
+.nav {
+    display: flex;
+    gap: 30px;
+}
+
+.nav-link {
+    text-decoration: none;
+    color: #aaa;
+    font-size: 15px;
+    transition: all 0.3s;
+    position: relative;
+}
+
+.nav-link:hover, .nav-link.active {
+    color: #00d4ff;
+}
+
+.nav-link.active::after {
+    content: '';
+    position: absolute;
+    bottom: -5px;
+    left: 0;
+    width: 100%;
+    height: 2px;
+    background: linear-gradient(90deg, #00d4ff, #7b2cbf);
+}
+
+.header-right {
+    display: flex;
+    align-items: center;
+    gap: 20px;
+}
+
+.search-box {
+    display: flex;
+    border: 1px solid rgba(255,255,255,0.2);
+    border-radius: 25px;
+    overflow: hidden;
+    background: rgba(255,255,255,0.05);
+}
+
+.search-box input {
+    border: none;
+    padding: 10px 15px;
+    outline: none;
+    width: 200px;
+    background: transparent;
+    color: #fff;
+}
+
+.search-box input::placeholder {
+    color: #666;
+}
+
+.search-btn {
+    background: linear-gradient(90deg, #00d4ff, #7b2cbf);
+    border: none;
+    padding: 10px 18px;
+    cursor: pointer;
+    color: #fff;
+}
+
+.cart-icon {
+    cursor: pointer;
+    font-size: 20px;
+    position: relative;
+    text-decoration: none;
+    color: #fff;
+}
+
+.cart-count {
+    position: absolute;
+    top: -8px;
+    right: -8px;
+    background: linear-gradient(90deg, #ff006e, #fb5607);
+    color: #fff;
+    font-size: 12px;
+    padding: 2px 6px;
+    border-radius: 10px;
+}
+</style>
+</head>
+<body>
+    <header class="header">
+        <div class="container">
+            <a href="小哲优品.html" class="back-btn">← 返回小哲优品</a>
+            <div class="logo">娱乐推荐</div>
+            <nav class="nav">
+                <a href="娱乐推荐.html" class="nav-link active">首页</a>
+                <a href="#products" class="nav-link">全部商品</a>
+                <a href="娱乐推荐-游戏主机.html" class="nav-link">游戏主机</a>
+                <a href="娱乐推荐-模型手办.html" class="nav-link">模型手办</a>
+            </nav>
+            <div class="header-right">
+                <div class="search-box">
+                    <input type="text" placeholder="搜索商品..." id="searchInput">
+                    <button class="search-btn" onclick="searchProducts()">🔍</button>
+                </div>
+                <a href="娱乐推荐-购物车.html" class="cart-icon">
+                    🛒 <span class="cart-count" id="cartCount">0</span>
+                </a>
+            </div>
+        </div>
+    </header>
+
+    <!-- 主视觉区域 -->
+    <section class="hero">
+        <div class="hero-bg"></div>
+        <div class="container">
+            <div class="hero-content">
+                <div class="hero-icon">
+                    <svg width="60" height="60" viewBox="0 0 100 100" fill="none">
+                        <path d="M50 10 L90 30 L90 70 L50 90 L10 70 L10 30 Z" stroke="url(#heroGrad)" stroke-width="2" fill="rgba(0,212,255,0.1)"/>
+                        <circle cx="50" cy="50" r="15" fill="url(#heroGrad)"/>
+                        <circle cx="30" cy="40" r="5" fill="#00d4ff"/>
+                        <circle cx="70" cy="40" r="5" fill="#7b2cbf"/>
+                        <circle cx="30" cy="60" r="5" fill="#ff006e"/>
+                        <circle cx="70" cy="60" r="5" fill="#00ff88"/>
+                        <defs>
+                            <linearGradient id="heroGrad" x1="0%" y1="0%" x2="100%" y2="0%">
+                                <stop offset="0%" style="stop-color:#00d4ff"/>
+                                <stop offset="100%" style="stop-color:#7b2cbf"/>
+                            </linearGradient>
+                        </defs>
+                    </svg>
+                </div>
+                <h1 class="hero-title">娱乐世界</h1>
+                <p class="hero-subtitle">探索无限可能，开启你的娱乐之旅</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- 服务亮点侧边栏 -->
+    <aside class="sidebar-highlights">
+        <div class="sidebar-item">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#00d4ff" stroke-width="2">
+                <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/>
+            </svg>
+            <span>正品保障</span>
+        </div>
+        <div class="sidebar-item">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#00d4ff" stroke-width="2">
+                <rect x="1" y="3" width="15" height="13"/>
+                <polygon points="16 8 20 8 23 11 23 16 16 16 16 8"/>
+                <circle cx="5.5" cy="18.5" r="2.5"/>
+                <circle cx="18.5" cy="18.5" r="2.5"/>
+            </svg>
+            <span>极速发货</span>
+        </div>
+        <div class="sidebar-item">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#00d4ff" stroke-width="2">
+                <polyline points="23 4 23 10 17 10"/>
+                <path d="M20.49 15a9 9 0 1 1-2.12-9.36L23 10"/>
+            </svg>
+            <span>7天退换</span>
+        </div>
+        <div class="sidebar-item">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#00d4ff" stroke-width="2">
+                <path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/>
+            </svg>
+            <span>品质精选</span>
+        </div>
+    </aside>
+
+    <!-- 商品列表 -->
+    <section class="products" id="products">
+        <div class="container">
+            <h2 class="section-title">热门商品</h2>
+            <div class="product-grid" id="productGrid"></div>
+        </div>
+    </section>
+
+    <!-- 购物车侧边栏 -->
+    <div class="cart-sidebar" id="cartSidebar">
+        <div class="cart-header">
+            <h3>购物车</h3>
+            <button class="close-cart" onclick="toggleCart()">✕</button>
+        </div>
+        <div class="cart-items" id="cartItems"></div>
+        <div class="cart-footer">
+            <div class="cart-total">
+                <span>总计：</span>
+                <span class="total-price" id="totalPrice">¥0.00</span>
+            </div>
+            <button class="checkout-btn" onclick="checkout()">结算</button>
+        </div>
+    </div>
+    <div class="cart-overlay" id="cartOverlay" onclick="toggleCart()"></div>
+
+    <!-- 商品详情弹窗 -->
+    <div class="modal" id="productModal">
+        <div class="modal-content">
+            <button class="modal-close" onclick="closeModal()">✕</button>
+            <div class="modal-body" id="modalBody"></div>
+        </div>
+    </div>
+
+    <!-- 页脚 -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <p>© 2025 娱乐推荐 | 精选游戏设备与收藏模型</p>
+            </div>
+        </div>
+    </footer>
+
+    <style>
+/* 主视觉区域 */
+.hero {
+    position: relative;
+    height: 180px;
+    display: flex;
+    align-items: center;
+    overflow: hidden;
+}
+
+.hero-bg {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(135deg, #1a1a2e 0%, #2d1b4e 100%);
+    opacity: 1;
+}
+
+.hero-content {
+    position: relative;
+    z-index: 1;
+    text-align: center;
+    width: 100%;
+}
+
+.hero-icon {
+    margin-bottom: 10px;
+    animation: float 3s ease-in-out infinite;
+    filter: drop-shadow(0 0 15px rgba(0,212,255,0.5));
+}
+
+@keyframes float {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-5px); }
+}
+
+.hero-title {
+    font-size: 36px;
+    font-weight: bold;
+    background: linear-gradient(90deg, #00d4ff, #7b2cbf, #ff006e);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+    margin-bottom: 8px;
+}
+
+.hero-subtitle {
+    font-size: 14px;
+    color: #aaa;
+    margin-bottom: 15px;
+}
+
+.hero-btn {
+    display: inline-block;
+    padding: 8px 25px;
+    background: linear-gradient(90deg, #00d4ff, #7b2cbf);
+    color: #fff;
+    text-decoration: none;
+    border-radius: 20px;
+    font-size: 13px;
+    transition: all 0.3s;
+}
+
+.hero-btn:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 0 20px rgba(0,212,255,0.5);
+}
+
+/* 侧边栏服务亮点 */
+.sidebar-highlights {
+    position: fixed;
+    left: 15px;
+    top: 50%;
+    transform: translateY(-50%);
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    z-index: 50;
+}
+
+.sidebar-item {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 6px;
+    padding: 12px 10px;
+    background: rgba(255,255,255,0.05);
+    border: 1px solid rgba(0,212,255,0.2);
+    border-radius: 10px;
+    cursor: default;
+    transition: all 0.3s;
+}
+
+.sidebar-item:hover {
+    background: rgba(0,212,255,0.1);
+    border-color: #00d4ff;
+}
+
+.sidebar-item span {
+    font-size: 10px;
+    color: #aaa;
+    white-space: nowrap;
+}
+
+/* 商品详情弹窗 */
+.modal {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0,0,0,0.8);
+    z-index: 300;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    opacity: 0;
+    visibility: hidden;
+    transition: all 0.3s;
+}
+
+.modal.open {
+    opacity: 1;
+    visibility: visible;
+}
+
+.modal-content {
+    background: #1a1a2e;
+    border: 1px solid rgba(255,255,255,0.1);
+    border-radius: 15px;
+    max-width: 700px;
+    width: 90%;
+    max-height: 80vh;
+    overflow-y: auto;
+    position: relative;
+}
+
+.modal-close {
+    position: absolute;
+    top: 15px;
+    right: 15px;
+    background: none;
+    border: none;
+    font-size: 24px;
+    cursor: pointer;
+    color: #666;
+    z-index: 10;
+}
+
+.modal-body {
+    display: flex;
+    padding: 30px;
+    gap: 30px;
+}
+
+.modal-image {
+    width: 280px;
+    height: 280px;
+    object-fit: cover;
+    border-radius: 10px;
+}
+
+.modal-info {
+    flex: 1;
+}
+
+.modal-name {
+    font-size: 20px;
+    color: #fff;
+    margin-bottom: 15px;
+}
+
+.modal-price {
+    font-size: 28px;
+    background: linear-gradient(90deg, #00d4ff, #7b2cbf);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    font-weight: bold;
+    margin-bottom: 15px;
+}
+
+.modal-desc {
+    color: #aaa;
+    line-height: 1.8;
+    margin-bottom: 20px;
+    font-size: 14px;
+}
+
+.modal-add-btn {
+    background: linear-gradient(90deg, #00d4ff, #7b2cbf);
+    color: #fff;
+    border: none;
+    padding: 12px 40px;
+    font-size: 14px;
+    border-radius: 8px;
+    cursor: pointer;
+}
+
+@media (max-width: 768px) {
+    .modal-body {
+        flex-direction: column;
+    }
+    .modal-image {
+        width: 100%;
+        height: 200px;
+    }
+}
+
+/* 商品列表 */
+.products {
+    padding: 40px 0;
+}
+
+.section-title {
+    text-align: center;
+    font-size: 26px;
+    margin-bottom: 30px;
+    background: linear-gradient(90deg, #00d4ff, #7b2cbf);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+}
+
+.product-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 25px;
+}
+
+.product-card {
+    background: rgba(255,255,255,0.05);
+    border: 1px solid rgba(255,255,255,0.1);
+    border-radius: 15px;
+    overflow: hidden;
+    transition: all 0.3s;
+    cursor: pointer;
+}
+
+.product-card:hover {
+    transform: translateY(-10px);
+    border-color: #00d4ff;
+    box-shadow: 0 10px 40px rgba(0,212,255,0.2);
+}
+
+.product-image {
+    width: 100%;
+    height: 200px;
+    object-fit: cover;
+}
+
+.product-info {
+    padding: 20px;
+}
+
+.product-name {
+    font-size: 14px;
+    color: #fff;
+    margin-bottom: 10px;
+    display: -webkit-box;
+    -webkit-line-clamp: 2;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+}
+
+.product-price {
+    color: #00d4ff;
+    font-size: 20px;
+    font-weight: bold;
+}
+
+.product-original-price {
+    color: #666;
+    font-size: 13px;
+    text-decoration: line-through;
+    margin-left: 8px;
+}
+
+.product-actions {
+    margin-top: 15px;
+}
+
+.add-cart-btn {
+    width: 100%;
+    background: linear-gradient(90deg, #00d4ff, #7b2cbf);
+    color: #fff;
+    border: none;
+    padding: 10px;
+    border-radius: 8px;
+    cursor: pointer;
+    transition: all 0.3s;
+    font-size: 14px;
+}
+
+.add-cart-btn:hover {
+    box-shadow: 0 0 20px rgba(0,212,255,0.5);
+}
+
+/* 购物车侧边栏 */
+.cart-sidebar {
+    position: fixed;
+    top: 0;
+    right: -400px;
+    width: 400px;
+    height: 100%;
+    background: #1a1a2e;
+    border-left: 1px solid rgba(255,255,255,0.1);
+    z-index: 200;
+    transition: right 0.3s;
+    display: flex;
+    flex-direction: column;
+}
+
+.cart-sidebar.open { right: 0; }
+
+.cart-overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0,0,0,0.7);
+    z-index: 150;
+    opacity: 0;
+    visibility: hidden;
+    transition: opacity 0.3s;
+}
+
+.cart-overlay.open { opacity: 1; visibility: visible; }
+
+.cart-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 20px;
+    border-bottom: 1px solid rgba(255,255,255,0.1);
+}
+
+.cart-header h3 { font-size: 18px; color: #fff; }
+
+.close-cart {
+    background: none;
+    border: none;
+    font-size: 20px;
+    cursor: pointer;
+    color: #666;
+}
+
+.cart-items {
+    flex: 1;
+    overflow-y: auto;
+    padding: 20px;
+}
+
+.cart-item {
+    display: flex;
+    gap: 15px;
+    padding: 15px 0;
+    border-bottom: 1px solid rgba(255,255,255,0.1);
+}
+
+.cart-item-image {
+    width: 70px;
+    height: 70px;
+    object-fit: cover;
+    border-radius: 8px;
+}
+
+.cart-item-info { flex: 1; }
+.cart-item-name { font-size: 13px; color: #fff; margin-bottom: 5px; }
+.cart-item-price { color: #00d4ff; font-weight: bold; }
+
+.cart-item-quantity {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-top: 8px;
+}
+
+.qty-btn {
+    width: 26px;
+    height: 26px;
+    border: 1px solid rgba(255,255,255,0.2);
+    background: transparent;
+    color: #fff;
+    cursor: pointer;
+    border-radius: 5px;
+}
+
+.cart-item-remove {
+    background: none;
+    border: none;
+    color: #666;
+    cursor: pointer;
+    font-size: 16px;
+}
+
+.cart-footer {
+    padding: 20px;
+    border-top: 1px solid rgba(255,255,255,0.1);
+}
+
+.cart-total {
+    display: flex;
+    justify-content: space-between;
+    margin-bottom: 15px;
+    color: #fff;
+}
+
+.total-price {
+    color: #00d4ff;
+    font-size: 24px;
+    font-weight: bold;
+}
+
+.checkout-btn {
+    width: 100%;
+    background: linear-gradient(90deg, #00d4ff, #7b2cbf);
+    color: #fff;
+    border: none;
+    padding: 15px;
+    font-size: 16px;
+    border-radius: 8px;
+    cursor: pointer;
+}
+
+.empty-cart {
+    text-align: center;
+    padding: 50px 20px;
+    color: #666;
+}
+
+.empty-cart-icon { font-size: 50px; margin-bottom: 15px; }
+
+/* 页脚 */
+.footer {
+    padding: 30px 0;
+    border-top: 1px solid rgba(255,255,255,0.1);
+    text-align: center;
+}
+
+.footer p { color: #666; font-size: 14px; }
+
+/* 响应式 */
+@media (max-width: 992px) {
+    .product-grid { grid-template-columns: repeat(3, 1fr); }
+    .nav { display: none; }
+    .hero-title { font-size: 48px; }
+}
+
+@media (max-width: 768px) {
+    .product-grid { grid-template-columns: repeat(2, 1fr); }
+    .hero { height: 300px; }
+    .hero-title { font-size: 36px; }
+    .cart-sidebar { width: 100%; right: -100%; }
+    .categories .container { flex-wrap: wrap; }
+}
+
+@media (max-width: 480px) {
+    .product-grid { grid-template-columns: 1fr; }
+}
+    </style>
+
+    <script>
+const products = [
+    // 游戏主机
+    { id: 1, name: 'PlayStation 5 光驱版', price: 3899, originalPrice: 4299, image: 'img/PlayStation 5 光驱版.png', category: 'console', desc: '次世代游戏主机，搭载超高速SSD，支持4K游戏体验，DualSense手柄带来沉浸式触觉反馈。' },
+    { id: 2, name: 'PlayStation 5 数字版', price: 3099, originalPrice: 3499, image: 'img/PlayStation 5 数字版.png', category: 'console', desc: '无光驱设计，更轻薄，全数字游戏体验，性价比之选。' },
+    { id: 3, name: 'Nintendo Switch OLED 马力欧红蓝', price: 2599, originalPrice: 2799, image: 'img/Nintendo Switch OLED 马力欧红蓝.png', category: 'console', desc: '7英寸OLED屏幕，色彩鲜艳，支持掌机/桌面/TV三种模式，家庭娱乐首选。' },
+    { id: 4, name: 'Nintendo Switch Lite', price: 1399, originalPrice: 1599, image: 'img/Nintendo Switch Lite.png', category: 'console', desc: '轻便掌机，专为掌机游戏设计，多彩配色可选。' },
+    { id: 5, name: 'Xbox Series X 1TB 黑色', price: 3799, originalPrice: 3999, image: 'img/Xbox Series X 1TB 黑色.png', category: 'console', desc: '12T算力，真4K游戏，向下兼容四代Xbox游戏，Game Pass海量游戏库。' },
+    { id: 6, name: 'Xbox Series S', price: 2399, originalPrice: 2599, image: 'img/Xbox Series S.png', category: 'console', desc: '小巧机身，1440P游戏，数字版主机，入门首选。' },
+    { id: 7, name: 'Steam Deck OLED 512GB 掌机', price: 4599, originalPrice: 4999, image: 'img/Steam Deck OLED 512GB 掌机.png', category: 'console', desc: 'PC游戏掌机，7.4英寸OLED屏幕，Steam游戏库完美兼容，随时随地畅玩3A大作。' },
+    // 模型手办
+    { id: 8, name: '万代 RG 强袭自由高达 1/144', price: 299, originalPrice: 359, image: 'img/万代 RG 强袭自由高达 1144.png', category: 'model', desc: 'RG系列精密骨架，高度可动关节，附属光翼和武器配件，高达迷必收藏。' },
+    { id: 9, name: '爱因塔 天幕 LEVEL-ULTIMATE拼装模型 育胶乐园国创机甲PGU', price: 550, originalPrice: 650, image: 'img/爱因塔 天幕 LEVEL-ULTIMATE拼装模型 育胶乐园国创机甲PGU.png', category: 'model', desc: '国创机甲拼装模型，LEVEL-ULTIMATE级别，精密零件，高度还原，机甲爱好者必收。' },
+    { id: 10, name: '万代高达模型红龙异端强袭自由独角兽红异端菲尼克斯机甲拼装手办', price: 2099, originalPrice: 2399, image: 'img/万代高达模型红龙异端强袭自由独角兽红异端菲尼克斯机甲拼装手办.png', category: 'model', desc: '万代高端机甲模型，红龙异端系列，精密拼装，豪华配件，收藏级品质。' },
+    { id: 11, name: '模寿甲斐之虎MOSHOW至臻级国创机甲合金骨架手办送礼成品模型', price: 895, originalPrice: 1099, image: 'img/模寿甲斐之虎MOSHOW至臻级国创机甲合金骨架手办送礼成品模型.png', category: 'model', desc: '至臻级国创机甲，合金骨架，成品模型，精致涂装，送礼收藏首选。' },
+    { id: 12, name: 'MOSHOW模寿 先祖效应 至臻级 上帝之鞭 合金机甲成品模型', price: 1099, originalPrice: 1299, image: 'img/MOSHOW模寿 先祖效应 至臻级 上帝之鞭 合金机甲成品模型.png', category: 'model', desc: '先祖效应系列，至臻级合金机甲，上帝之鞭造型，成品模型，收藏佳品。' },
+    { id: 13, name: '阿克西斯奥西里斯之翼希大青椒刹帝利国创机甲拼装模型', price: 535, originalPrice: 650, image: 'img/阿克西斯奥西里斯之翼希大青椒刹帝利国创机甲拼装模型.png', category: 'model', desc: '奥西里斯之翼系列，刹帝利造型，国创机甲拼装模型，精密零件，机甲爱好者必收。' },
+    { id: 14, name: '海贼王 路飞 四档 GK雕像', price: 1599, originalPrice: 1899, image: 'img/海贼王 路飞 四档 GK雕像.png', category: 'model', desc: '大比例GK雕像，精细涂装，四档弹跳人造型，限量编号，收藏必备。' },
+    // VR设备
+    { id: 15, name: 'Meta Quest 3 128GB VR一体机', price: 3999, originalPrice: 4499, image: 'img/Meta Quest 3 128GB VR一体机.png', category: 'vr', desc: '混合现实技术，无线自由，4K+分辨率，沉浸式VR游戏体验，支持手势追踪。' }
+];
+
+let cart = [];
+
+document.addEventListener('DOMContentLoaded', function() {
+    const saved = localStorage.getItem('entertainmentCart');
+    if (saved) cart = JSON.parse(saved);
+    renderProducts(products);
+    updateCartUI();
+});
+
+function renderProducts(list) {
+    document.getElementById('productGrid').innerHTML = list.map(p => `
+        <div class="product-card" onclick="showDetail(${p.id})">
+            <img src="${p.image}" alt="${p.name}" class="product-image" onerror="this.src='https://via.placeholder.com/300x200/1a1a2e/00d4ff?text=${encodeURIComponent(p.name.substring(0,6))}'">
+            <div class="product-info">
+                <div class="product-name">${p.name}</div>
+                <div>
+                    <span class="product-price">¥${p.price}</span>
+                    <span class="product-original-price">¥${p.originalPrice}</span>
+                </div>
+                <div class="product-actions">
+                    <button class="add-cart-btn" onclick="event.stopPropagation();addToCart(${p.id})">加入购物车</button>
+                </div>
+            </div>
+        </div>
+    `).join('');
+}
+
+function showDetail(id) {
+    const p = products.find(x => x.id === id);
+    document.getElementById('modalBody').innerHTML = `
+        <img src="${p.image}" alt="${p.name}" class="modal-image" onerror="this.src='https://via.placeholder.com/280x280/1a1a2e/00d4ff?text=商品图片'">
+        <div class="modal-info">
+            <h2 class="modal-name">${p.name}</h2>
+            <div class="modal-price">¥${p.price} <span style="color:#666;font-size:14px;text-decoration:line-through">¥${p.originalPrice}</span></div>
+            <p class="modal-desc">${p.desc}</p>
+            <button class="modal-add-btn" onclick="addToCart(${p.id});closeModal()">加入购物车</button>
+        </div>
+    `;
+    document.getElementById('productModal').classList.add('open');
+}
+
+function closeModal() {
+    document.getElementById('productModal').classList.remove('open');
+}
+
+function filterByCategory(cat) {
+    document.querySelectorAll('.category-item').forEach(el => el.classList.remove('active'));
+    event.target.closest('.category-item').classList.add('active');
+    renderProducts(cat === 'all' ? products : products.filter(p => p.category === cat));
+}
+
+function searchProducts() {
+    const kw = document.getElementById('searchInput').value.toLowerCase();
+    renderProducts(kw ? products.filter(p => p.name.toLowerCase().includes(kw)) : products);
+}
+
+function addToCart(id) {
+    const p = products.find(x => x.id === id);
+    const item = cart.find(x => x.id === id);
+    if (item) item.quantity++; else cart.push({...p, quantity: 1});
+    localStorage.setItem('entertainmentCart', JSON.stringify(cart));
+    updateCartUI();
+    showToast('已添加到购物车');
+}
+
+function updateCartUI() {
+    document.getElementById('cartCount').textContent = cart.reduce((s, i) => s + (i.quantity || 1), 0);
+    const items = document.getElementById('cartItems');
+    if (cart.length === 0) {
+        items.innerHTML = '<div class="empty-cart"><div class="empty-cart-icon">🛒</div><p>购物车是空的</p></div>';
+    } else {
+        items.innerHTML = cart.map(i => `
+            <div class="cart-item">
+                <img src="${i.image}" class="cart-item-image">
+                <div class="cart-item-info">
+                    <div class="cart-item-name">${i.name}</div>
+                    <div class="cart-item-price">¥${i.price}</div>
+                    <div class="cart-item-quantity">
+                        <button class="qty-btn" onclick="changeQty(${i.id},-1)">-</button>
+                        <span>${i.quantity}</span>
+                        <button class="qty-btn" onclick="changeQty(${i.id},1)">+</button>
+                    </div>
+                </div>
+                <button class="cart-item-remove" onclick="removeItem(${i.id})">🗑️</button>
+            </div>
+        `).join('');
+    }
+    document.getElementById('totalPrice').textContent = '¥' + cart.reduce((s, i) => s + i.price * i.quantity, 0).toFixed(2);
+}
+
+function changeQty(id, d) {
+    const item = cart.find(x => x.id === id);
+    item.quantity += d;
+    if (item.quantity <= 0) removeItem(id);
+    else { localStorage.setItem('entertainmentCart', JSON.stringify(cart)); updateCartUI(); }
+}
+
+function removeItem(id) {
+    cart = cart.filter(x => x.id !== id);
+    localStorage.setItem('entertainmentCart', JSON.stringify(cart));
+    updateCartUI();
+}
+
+function toggleCart() {
+    document.getElementById('cartSidebar').classList.toggle('open');
+    document.getElementById('cartOverlay').classList.toggle('open');
+}
+
+function checkout() {
+    if (cart.length === 0) { showToast('购物车是空的'); return; }
+    alert('订单总额：¥' + cart.reduce((s, i) => s + i.price * i.quantity, 0).toFixed(2) + '\n\n感谢购买！');
+    cart = [];
+    localStorage.setItem('entertainmentCart', JSON.stringify(cart));
+    updateCartUI();
+    toggleCart();
+}
+
+function showToast(msg) {
+    const t = document.createElement('div');
+    t.style.cssText = 'position:fixed;bottom:100px;left:50%;transform:translateX(-50%);background:linear-gradient(90deg,#00d4ff,#7b2cbf);color:#fff;padding:12px 30px;border-radius:25px;z-index:1000;animation:fadeInOut 2s ease';
+    t.textContent = msg;
+    document.body.appendChild(t);
+    setTimeout(() => t.remove(), 2000);
+}
+
+const style = document.createElement('style');
+style.textContent = '@keyframes fadeInOut{0%{opacity:0;transform:translateX(-50%) translateY(20px)}20%,80%{opacity:1;transform:translateX(-50%) translateY(0)}100%{opacity:0;transform:translateX(-50%) translateY(-20px)}}';
+document.head.appendChild(style);
+    </script>
+</body>
+</html>

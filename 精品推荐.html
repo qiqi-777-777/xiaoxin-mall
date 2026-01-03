@@ -1,0 +1,1026 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>精品推荐 - 小新商城</title>
+    <style>
+      * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+      }
+      li {
+        list-style: none;
+      }
+      body {
+        background-color: #f9f2e9;
+        font-family: 'Helvetica Neue', Arial, sans-serif;
+      }
+      .nav {
+        width: 100%;
+        height: 70px;
+        background-color: rgb(231, 230, 186);
+        box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        padding: 0 20px;
+        position: sticky;
+        top: 0;
+        z-index: 1000;
+      }
+      .nav-left {
+        display: flex;
+        align-items: center;
+        gap: 20px;
+      }
+      .nav-left a {
+        text-decoration: none;
+        color: inherit;
+      }
+      .back-btn {
+        background: transparent;
+        color: #666 !important;
+        padding: 8px 16px;
+        border: 1px solid #ddd;
+        border-radius: 6px;
+        font-size: 14px;
+        transition: all 0.3s;
+      }
+      .back-btn:hover {
+        background: #f5f5f5;
+        border-color: #ccc;
+        color: #333 !important;
+      }
+      .nav-avatar {
+        width: 40px;
+        height: 40px;
+        border-radius: 20px;
+        background-color: #fff;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        font-size: 20px;
+        color: #666;
+      }
+      .nav-middle {
+        text-align: center;
+        font-size: 16px;
+        color: #333;
+      }
+      .nav-right {
+        display: flex;
+        align-items: center;
+        gap: 20px;
+      }
+      .nav-right button {
+        background-color: #5c9e6b;
+        color: #fff;
+        border: none;
+        padding: 8px 16px;
+        border-radius: 20px;
+        cursor: pointer;
+        font-size: 14px;
+        transition: background-color 0.3s;
+      }
+      .nav-right button:hover {
+        background-color: #4a8a57;
+      }
+      .main {
+        padding: 40px 20px;
+        max-width: 1400px;
+        margin: 0 auto;
+      }
+      .page-title {
+        text-align: center;
+        margin-bottom: 40px;
+      }
+      .page-title h1 {
+        font-size: 48px;
+        font-weight: bold;
+        color: #f39c12;
+        margin-bottom: 10px;
+      }
+      .page-title p {
+        font-size: 18px;
+        color: #666;
+      }
+      .sub-categories {
+        display: flex;
+        justify-content: center;
+        gap: 30px;
+        margin-bottom: 50px;
+        flex-wrap: wrap;
+      }
+      .sub-category-card {
+        background-color: #fff8e0;
+        border-radius: 15px;
+        padding: 30px 40px;
+        text-align: center;
+        box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+        transition: transform 0.3s, box-shadow 0.3s;
+        text-decoration: none;
+        color: #333;
+      }
+      .sub-category-card:hover {
+        transform: translateY(-5px);
+        box-shadow: 0 8px 20px rgba(0, 0, 0, 0.15);
+      }
+      .sub-category-card h3 {
+        font-size: 24px;
+        margin-bottom: 10px;
+        color: #f39c12;
+      }
+      .sub-category-card p {
+        font-size: 14px;
+        color: #666;
+      }
+      .products-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+        gap: 30px;
+        margin-top: 40px;
+      }
+      .product-card {
+        background-color: #fff;
+        border-radius: 15px;
+        overflow: hidden;
+        box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+        transition: transform 0.3s, box-shadow 0.3s;
+        cursor: pointer;
+        position: relative;
+      }
+      .product-card:hover {
+        transform: translateY(-5px);
+        box-shadow: 0 8px 20px rgba(0, 0, 0, 0.15);
+      }
+      .product-image {
+        width: 100%;
+        height: 200px;
+        background: #f5f5f5;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        overflow: hidden;
+      }
+      .product-image img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        transition: transform 0.3s ease;
+      }
+      .product-card:hover .product-image img {
+        transform: scale(1.1);
+      }
+
+      /* 排序筛选区域 */
+      .filter-bar {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        margin-bottom: 30px;
+        padding: 15px 20px;
+        background-color: #fff;
+        border-radius: 10px;
+        box-shadow: 0 2px 8px rgba(0, 0, 0, 0.05);
+      }
+      .filter-group {
+        display: flex;
+        gap: 15px;
+        align-items: center;
+      }
+      .filter-group label {
+        font-size: 14px;
+        color: #666;
+      }
+      .filter-group select {
+        padding: 8px 15px;
+        border: 1px solid #ddd;
+        border-radius: 5px;
+        font-size: 14px;
+        cursor: pointer;
+        background-color: #fff;
+      }
+      .filter-group select:focus {
+        outline: none;
+        border-color: #f39c12;
+      }
+
+      /* 回到顶部按钮 */
+      .back-to-top {
+        position: fixed;
+        bottom: 30px;
+        right: 30px;
+        width: 50px;
+        height: 50px;
+        background-color: #f39c12;
+        color: #fff;
+        border: none;
+        border-radius: 50%;
+        font-size: 20px;
+        cursor: pointer;
+        display: none;
+        align-items: center;
+        justify-content: center;
+        box-shadow: 0 4px 12px rgba(0, 0, 0, 0.2);
+        transition: all 0.3s ease;
+        z-index: 1000;
+      }
+      .back-to-top:hover {
+        background-color: #e67e22;
+        transform: translateY(-3px);
+      }
+      .back-to-top.show {
+        display: flex;
+      }
+      .product-info {
+        padding: 20px;
+      }
+      .product-name {
+        font-size: 18px;
+        font-weight: bold;
+        color: #333;
+        margin-bottom: 10px;
+      }
+      .product-desc {
+        font-size: 14px;
+        color: #666;
+        margin-bottom: 15px;
+        line-height: 1.4;
+      }
+      .product-price {
+        font-size: 24px;
+        font-weight: bold;
+        color: #f39c12;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        margin-bottom: 15px;
+      }
+      .best-badge {
+        background-color: #f39c12;
+        color: #fff;
+        padding: 5px 10px;
+        border-radius: 20px;
+        font-size: 12px;
+        font-weight: bold;
+      }
+
+      /* 加入购物车按钮样式 */
+      .add-cart-btn {
+        width: 100%;
+        background: linear-gradient(90deg, #f39c12, #e67e22);
+        color: #fff;
+        border: none;
+        padding: 12px;
+        border-radius: 8px;
+        cursor: pointer;
+        transition: all 0.3s;
+        font-size: 14px;
+        font-weight: bold;
+      }
+      .add-cart-btn:hover {
+        box-shadow: 0 0 15px rgba(243, 156, 18, 0.5);
+        transform: translateY(-2px);
+      }
+
+      /* 购物车图标样式 */
+      .cart-icon {
+        cursor: pointer;
+        font-size: 20px;
+        position: relative;
+        text-decoration: none;
+        color: #333;
+      }
+      .cart-count {
+        position: absolute;
+        top: -8px;
+        right: -8px;
+        background: #e74c3c;
+        color: #fff;
+        font-size: 12px;
+        padding: 2px 6px;
+        border-radius: 10px;
+        min-width: 20px;
+        height: 20px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+      }
+
+      /* 购物车侧边栏样式 */
+      .cart-sidebar {
+        position: fixed;
+        top: 0;
+        right: -400px;
+        width: 400px;
+        height: 100%;
+        background: #fff;
+        border-left: 1px solid #eee;
+        z-index: 2000;
+        transition: right 0.3s;
+        display: flex;
+        flex-direction: column;
+        box-shadow: -5px 0 15px rgba(0, 0, 0, 0.1);
+      }
+      .cart-sidebar.open {
+        right: 0;
+      }
+      .cart-overlay {
+        position: fixed;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        background: rgba(0, 0, 0, 0.5);
+        z-index: 1500;
+        opacity: 0;
+        visibility: hidden;
+        transition: opacity 0.3s;
+      }
+      .cart-overlay.open {
+        opacity: 1;
+        visibility: visible;
+      }
+      .cart-header {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        padding: 20px;
+        border-bottom: 1px solid #eee;
+      }
+      .cart-header h3 {
+        font-size: 18px;
+        color: #333;
+      }
+      .close-cart {
+        background: none;
+        border: none;
+        font-size: 20px;
+        cursor: pointer;
+        color: #666;
+      }
+      .cart-items {
+        flex: 1;
+        overflow-y: auto;
+        padding: 20px;
+      }
+      .cart-item {
+        display: flex;
+        gap: 15px;
+        padding: 15px 0;
+        border-bottom: 1px solid #eee;
+      }
+      .cart-item-image {
+        width: 70px;
+        height: 70px;
+        object-fit: cover;
+        border-radius: 8px;
+      }
+      .cart-item-info {
+        flex: 1;
+      }
+      .cart-item-name {
+        font-size: 14px;
+        color: #333;
+        margin-bottom: 5px;
+      }
+      .cart-item-price {
+        color: #f39c12;
+        font-weight: bold;
+      }
+      .cart-item-quantity {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        margin-top: 8px;
+      }
+      .qty-btn {
+        width: 26px;
+        height: 26px;
+        border: 1px solid #ddd;
+        background: transparent;
+        color: #333;
+        cursor: pointer;
+        border-radius: 5px;
+      }
+      .cart-item-remove {
+        background: none;
+        border: none;
+        color: #e74c3c;
+        cursor: pointer;
+        font-size: 16px;
+      }
+      .cart-footer {
+        padding: 20px;
+        border-top: 1px solid #eee;
+      }
+      .cart-total {
+        display: flex;
+        justify-content: space-between;
+        margin-bottom: 15px;
+        color: #333;
+        font-size: 18px;
+      }
+      .total-price {
+        color: #f39c12;
+        font-size: 24px;
+        font-weight: bold;
+      }
+      .checkout-btn {
+        width: 100%;
+        background: linear-gradient(90deg, #f39c12, #e67e22);
+        color: #fff;
+        border: none;
+        padding: 15px;
+        font-size: 16px;
+        border-radius: 8px;
+        cursor: pointer;
+      }
+      .empty-cart {
+        text-align: center;
+        padding: 50px 20px;
+        color: #666;
+      }
+      .empty-cart-icon {
+        font-size: 50px;
+        margin-bottom: 15px;
+      }
+
+      /* Toast提示样式 */
+      @keyframes fadeInOut {
+        0% {
+          opacity: 0;
+          transform: translateX(-50%) translateY(20px);
+        }
+        20%, 80% {
+          opacity: 1;
+          transform: translateX(-50%) translateY(0);
+        }
+        100% {
+          opacity: 0;
+          transform: translateX(-50%) translateY(-20px);
+        }
+      }
+
+      /* 响应式设计 */
+      @media (max-width: 768px) {
+        .nav {
+          flex-direction: column;
+          height: auto;
+          padding: 15px 20px;
+        }
+
+        .nav-left, .nav-right {
+          width: 100%;
+          justify-content: center;
+          margin: 5px 0;
+        }
+
+        .nav-middle {
+          margin: 10px 0;
+          font-size: 14px;
+        }
+
+        .page-title h1 {
+          font-size: 36px;
+        }
+
+        .sub-category-card {
+          padding: 20px 25px;
+        }
+
+        .products-grid {
+          grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+        }
+
+        .filter-bar {
+          flex-direction: column;
+          gap: 15px;
+          align-items: flex-start;
+        }
+
+        /* 移动端购物车适配 */
+        .cart-sidebar {
+          width: 100%;
+          right: -100%;
+        }
+        .cart-item {
+          flex-direction: column;
+        }
+        .cart-item-image {
+          width: 100%;
+          height: 120px;
+        }
+      }
+
+      @media (max-width: 480px) {
+        .products-grid {
+          grid-template-columns: 1fr;
+        }
+
+        .page-title h1 {
+          font-size: 28px;
+        }
+
+        .page-title p {
+          font-size: 16px;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <div class="content">
+      <div class="header">
+        <div class="nav">
+          <ul class="nav-left">
+            <li><a href="小新商城.html" class="back-btn">← 返回首页</a></li>
+            <li><a href="小新商城.html"><div class="nav-avatar">👤</div></a></li>
+            <li><a href="小新商城.html"><h2>小新购物</h2></a></li>
+          </ul>
+          <div class="nav-middle">
+            <p>欢迎来到小新商城，探索无限可能！</p>
+          </div>
+          <ul class="nav-right">
+            <!-- 新增购物车图标 -->
+            <li class="cart-icon" onclick="toggleCart()">
+              🛒 <span class="cart-count" id="cartCount">0</span>
+            </li>
+            <li><button>我的物品</button></li>
+            <li><button>我的订单</button></li>
+          </ul>
+        </div>
+      </div>
+      <div class="main">
+        <div class="page-title">
+          <h1>🌟 精品推荐</h1>
+          <p>品质好物，精选合集</p>
+        </div>
+
+        <!-- 子分类导航 -->
+        <div class="sub-categories">
+          <a href="精品推荐-美妆护肤.html" class="sub-category-card">
+            <h3>💄 美妆护肤</h3>
+            <p>美容护肤，彩妆用品</p>
+          </a>
+          <a href="精品推荐-运动健身.html" class="sub-category-card">
+            <h3>⚽ 运动健身</h3>
+            <p>运动装备，健身器材</p>
+          </a>
+          <a href="精品推荐-图书文具.html" class="sub-category-card">
+            <h3>📚 图书文具</h3>
+            <p>优质图书，精美文具</p>
+          </a>
+        </div>
+
+        <!-- 排序筛选栏 -->
+        <div class="filter-bar">
+          <div class="filter-group">
+            <label>排序方式：</label>
+            <select id="sortSelect">
+              <option value="default">默认排序</option>
+              <option value="price-asc">价格从低到高</option>
+              <option value="price-desc">价格从高到低</option>
+              <option value="name-asc">名称A-Z</option>
+            </select>
+          </div>
+          <div class="filter-group">
+            <span id="productCount">共 8 件商品</span>
+          </div>
+        </div>
+
+        <!-- 商品展示 -->
+        <div class="products-grid" id="productsGrid">
+          <div class="product-card" data-id="1" data-price="599" data-name="精华护肤套装" data-image="https://img.alicdn.com/img/i1/130943634/O1CN01P3vgke1ciQPkItbw1_!!4611686018427382418-0-saturn_solar.jpg">
+            <div class="product-image">
+              <img src="https://img.alicdn.com/img/i1/130943634/O1CN01P3vgke1ciQPkItbw1_!!4611686018427382418-0-saturn_solar.jpg" alt="护肤套装" onerror="this.src='https://via.placeholder.com/300x200?text=护肤套装'">
+            </div>
+            <div class="product-info">
+              <div class="product-name">精华护肤套装</div>
+              <div class="product-desc">深层滋养，焕发青春活力，含天然植物精华</div>
+              <div class="product-price">
+                <span>¥599</span>
+                <span class="best-badge">精品</span>
+              </div>
+              <!-- 新增加入购物车按钮 -->
+              <button class="add-cart-btn" onclick="event.stopPropagation();addToCart(1)">加入购物车</button>
+            </div>
+          </div>
+          <div class="product-card" data-id="2" data-price="129" data-name="补水保湿面膜" data-image="https://p0.ssl.qhimgs1.com/sdr/400__/t01d4da4c13b3c72caa.jpg">
+            <div class="product-image">
+              <img src="https://p0.ssl.qhimgs1.com/sdr/400__/t01d4da4c13b3c72caa.jpg" alt="面膜" onerror="this.src='https://via.placeholder.com/300x200?text=面膜'">
+            </div>
+            <div class="product-info">
+              <div class="product-name">补水保湿面膜</div>
+              <div class="product-desc">天然成分，温和不刺激，24小时长效保湿</div>
+              <div class="product-price">
+                <span>¥129</span>
+                <span class="best-badge">精品</span>
+              </div>
+              <button class="add-cart-btn" onclick="event.stopPropagation();addToCart(2)">加入购物车</button>
+            </div>
+          </div>
+          <div class="product-card" data-id="3" data-price="399" data-name="哑铃套装" data-image="https://img.alicdn.com/imgextra/i2/2341886539/O1CN01gigvEQ1yAuyiW3AeE_!!2341886539-2-alimamacc.png">
+            <div class="product-image">
+              <img src="https://img.alicdn.com/imgextra/i2/2341886539/O1CN01gigvEQ1yAuyiW3AeE_!!2341886539-2-alimamacc.png" alt="哑铃" onerror="this.src='https://via.placeholder.com/300x200?text=哑铃'">
+            </div>
+            <div class="product-info">
+              <div class="product-name">哑铃套装</div>
+              <div class="product-desc">可调节重量，专业健身，环保橡胶材质</div>
+              <div class="product-price">
+                <span>¥399</span>
+                <span class="best-badge">精品</span>
+              </div>
+              <button class="add-cart-btn" onclick="event.stopPropagation();addToCart(3)">加入购物车</button>
+            </div>
+          </div>
+          <div class="product-card" data-id="4" data-price="159" data-name="瑜伽垫" data-image="https://images.unsplash.com/photo-1599901860904-17e6ed7083a0?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80">
+            <div class="product-image">
+              <img src="https://images.unsplash.com/photo-1599901860904-17e6ed7083a0?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80" alt="瑜伽垫" onerror="this.src='https://via.placeholder.com/300x200?text=瑜伽垫'">
+            </div>
+            <div class="product-info">
+              <div class="product-name">瑜伽垫</div>
+              <div class="product-desc">防滑设计，舒适环保，10mm加厚保护关节</div>
+              <div class="product-price">
+                <span>¥159</span>
+                <span class="best-badge">精品</span>
+              </div>
+              <button class="add-cart-btn" onclick="event.stopPropagation();addToCart(4)">加入购物车</button>
+            </div>
+          </div>
+          <div class="product-card" data-id="5" data-price="299" data-name="经典文学套装" data-image="https://images.unsplash.com/photo-1544716278-ca5e3f4abd8c?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80">
+            <div class="product-image">
+              <img src="https://images.unsplash.com/photo-1544716278-ca5e3f4abd8c?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80" alt="书籍" onerror="this.src='https://via.placeholder.com/300x200?text=书籍'">
+            </div>
+            <div class="product-info">
+              <div class="product-name">经典文学套装</div>
+              <div class="product-desc">名家名作，精美装帧，收藏级品质</div>
+              <div class="product-price">
+                <span>¥299</span>
+                <span class="best-badge">精品</span>
+              </div>
+              <button class="add-cart-btn" onclick="event.stopPropagation();addToCart(5)">加入购物车</button>
+            </div>
+          </div>
+          <div class="product-card" data-id="6" data-price="499" data-name="高档钢笔礼盒" data-image="https://img.alicdn.com/img/i4/1225270160/O1CN01qS15e51D3KRC9ppYF_!!4611686018427380624-0-saturn_solar.jpg">
+            <div class="product-image">
+              <img src="https://img.alicdn.com/img/i4/1225270160/O1CN01qS15e51D3KRC9ppYF_!!4611686018427380624-0-saturn_solar.jpg" alt="钢笔" onerror="this.src='https://via.placeholder.com/300x200?text=钢笔'">
+            </div>
+            <div class="product-info">
+              <div class="product-name">高档钢笔礼盒</div>
+              <div class="product-desc">精致工艺，书写流畅，24K金镀金笔尖</div>
+              <div class="product-price">
+                <span>¥499</span>
+                <span class="best-badge">精品</span>
+              </div>
+              <button class="add-cart-btn" onclick="event.stopPropagation();addToCart(6)">加入购物车</button>
+            </div>
+          </div>
+          <div class="product-card" data-id="7" data-price="389" data-name="水彩画材套装" data-image="https://ps.ssl.qhimg.com/sdmt/330_266_100/t01ea9fbe05b7808866.webp">
+            <div class="product-image">
+              <img src="https://ps.ssl.qhimg.com/sdmt/330_266_100/t01ea9fbe05b7808866.webp" alt="画材" onerror="this.src='https://via.placeholder.com/300x200?text=画材'">
+            </div>
+            <div class="product-info">
+              <div class="product-name">水彩画材套装</div>
+              <div class="product-desc">专业级品质，色彩丰富，艺术家推荐</div>
+              <div class="product-price">
+                <span>¥389</span>
+                <span class="best-badge">精品</span>
+              </div>
+              <button class="add-cart-btn" onclick="event.stopPropagation();addToCart(7)">加入购物车</button>
+            </div>
+          </div>
+          <div class="product-card" data-id="8" data-price="899" data-name="设计师款连衣裙" data-image="https://images.unsplash.com/photo-1595777457583-95e059d581b8?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80">
+            <div class="product-image">
+              <img src="https://images.unsplash.com/photo-1595777457583-95e059d581b8?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80" alt="连衣裙" onerror="this.src='https://via.placeholder.com/300x200?text=连衣裙'">
+            </div>
+            <div class="product-info">
+              <div class="product-name">设计师款连衣裙</div>
+              <div class="product-desc">时尚优雅，品质面料，意大利设计师作品</div>
+              <div class="product-price">
+                <span>¥899</span>
+                <span class="best-badge">精品</span>
+              </div>
+              <button class="add-cart-btn" onclick="event.stopPropagation();addToCart(8)">加入购物车</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- 回到顶部按钮 -->
+    <button class="back-to-top" id="backToTop">↑</button>
+
+    <!-- 购物车侧边栏 -->
+    <div class="cart-sidebar" id="cartSidebar">
+        <div class="cart-header">
+            <h3>购物车</h3>
+            <button class="close-cart" onclick="toggleCart()">✕</button>
+        </div>
+        <div class="cart-items" id="cartItems"></div>
+        <div class="cart-footer">
+            <div class="cart-total">
+                <span>总计：</span>
+                <span class="total-price" id="totalPrice">¥0.00</span>
+            </div>
+            <button class="checkout-btn" onclick="checkout()">结算</button>
+        </div>
+    </div>
+    <div class="cart-overlay" id="cartOverlay" onclick="toggleCart()"></div>
+
+    <script>
+      // 商品数据
+      const products = [
+        { 
+          id: 1, 
+          name: '精华护肤套装', 
+          price: 599, 
+          image: 'https://img.alicdn.com/img/i1/130943634/O1CN01P3vgke1ciQPkItbw1_!!4611686018427382418-0-saturn_solar.jpg',
+          desc: '深层滋养，焕发青春活力，含天然植物精华'
+        },
+        { 
+          id: 2, 
+          name: '补水保湿面膜', 
+          price: 129, 
+          image: 'https://p0.ssl.qhimgs1.com/sdr/400__/t01d4da4c13b3c72caa.jpg',
+          desc: '天然成分，温和不刺激，24小时长效保湿'
+        },
+        { 
+          id: 3, 
+          name: '哑铃套装', 
+          price: 399, 
+          image: 'https://img.alicdn.com/imgextra/i2/2341886539/O1CN01gigvEQ1yAuyiW3AeE_!!2341886539-2-alimamacc.png',
+          desc: '可调节重量，专业健身，环保橡胶材质'
+        },
+        { 
+          id: 4, 
+          name: '瑜伽垫', 
+          price: 159, 
+          image: 'https://images.unsplash.com/photo-1599901860904-17e6ed7083a0?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80',
+          desc: '防滑设计，舒适环保，10mm加厚保护关节'
+        },
+        { 
+          id: 5, 
+          name: '经典文学套装', 
+          price: 299, 
+          image: 'https://images.unsplash.com/photo-1544716278-ca5e3f4abd8c?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80',
+          desc: '名家名作，精美装帧，收藏级品质'
+        },
+        { 
+          id: 6, 
+          name: '高档钢笔礼盒', 
+          price: 499, 
+          image: 'https://img.alicdn.com/img/i4/1225270160/O1CN01qS15e51D3KRC9ppYF_!!4611686018427380624-0-saturn_solar.jpg',
+          desc: '精致工艺，书写流畅，24K金镀金笔尖'
+        },
+        { 
+          id: 7, 
+          name: '水彩画材套装', 
+          price: 389, 
+          image: 'https://ps.ssl.qhimg.com/sdmt/330_266_100/t01ea9fbe05b7808866.webp',
+          desc: '专业级品质，色彩丰富，艺术家推荐'
+        },
+        { 
+          id: 8, 
+          name: '设计师款连衣裙', 
+          price: 899, 
+          image: 'https://images.unsplash.com/photo-1595777457583-95e059d581b8?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80',
+          desc: '时尚优雅，品质面料，意大利设计师作品'
+        }
+      ];
+
+      // 购物车数据
+      let cart = [];
+
+      // 页面加载初始化
+      document.addEventListener('DOMContentLoaded', function() {
+          // 从本地存储加载购物车
+          const saved = localStorage.getItem('boutiqueCart');
+          if (saved) cart = JSON.parse(saved);
+          
+          // 更新购物车UI
+          updateCartUI();
+          
+          // 初始化原有功能
+          initOriginalFunctions();
+      });
+
+      // 初始化原有功能
+      function initOriginalFunctions() {
+        // 商品排序功能
+        const sortSelect = document.getElementById('sortSelect');
+        const productsGrid = document.getElementById('productsGrid');
+        const productCards = Array.from(productsGrid.querySelectorAll('.product-card'));
+        const productCount = document.getElementById('productCount');
+
+        function sortProducts(sortType) {
+          const sortedCards = [...productCards].sort((a, b) => {
+            switch(sortType) {
+              case 'price-asc':
+                return parseInt(a.dataset.price) - parseInt(b.dataset.price);
+              case 'price-desc':
+                return parseInt(b.dataset.price) - parseInt(a.dataset.price);
+              case 'name-asc':
+                return a.dataset.name.localeCompare(b.dataset.name, 'zh-CN');
+              default:
+                return 0;
+            }
+          });
+
+          productsGrid.innerHTML = '';
+          sortedCards.forEach(card => {
+            productsGrid.appendChild(card);
+          });
+
+          productCount.textContent = `共 ${sortedCards.length} 件商品`;
+
+          // 重新绑定事件
+          bindProductCardEvents();
+        }
+
+        sortSelect.addEventListener('change', function() {
+          sortProducts(this.value);
+        });
+
+        // 回到顶部功能
+        const backToTop = document.getElementById('backToTop');
+
+        window.addEventListener('scroll', function() {
+          if (window.pageYOffset > 300) {
+            backToTop.classList.add('show');
+          } else {
+            backToTop.classList.remove('show');
+          }
+        });
+
+        backToTop.addEventListener('click', function() {
+          window.scrollTo({
+            top: 0,
+            behavior: 'smooth'
+          });
+        });
+
+        // 商品卡片点击功能
+        function bindProductCardEvents() {
+          document.querySelectorAll('.product-card').forEach(card => {
+            card.addEventListener('click', function() {
+              const productName = this.querySelector('.product-name').textContent;
+              const productPrice = this.querySelector('.product-price span:first-child').textContent;
+              alert(`您选择了：${productName}\n价格：${productPrice}\n（此处将跳转到商品详情页）`);
+            });
+          });
+        }
+
+        // 导航按钮点击效果
+        document.querySelectorAll('.nav-right button').forEach(button => {
+          button.addEventListener('click', function() {
+            const buttonText = this.textContent;
+            alert(`功能开发中：${buttonText}\n该功能正在开发中，敬请期待！`);
+          });
+        });
+
+        bindProductCardEvents();
+        // 页面加载完成提示
+        console.log('小新商城精品推荐页面加载完成！');
+      }
+
+      // 购物车核心功能
+      // 加入购物车
+      function addToCart(id) {
+          const p = products.find(x => x.id === id);
+          const item = cart.find(x => x.id === id);
+          
+          if (item) {
+              item.quantity++;
+          } else {
+              cart.push({...p, quantity: 1});
+          }
+          
+          // 保存到本地存储
+          localStorage.setItem('boutiqueCart', JSON.stringify(cart));
+          
+          // 更新UI
+          updateCartUI();
+          
+          // 显示提示
+          showToast('已添加到购物车');
+      }
+
+      // 更新购物车UI
+      function updateCartUI() {
+          // 更新购物车数量
+          document.getElementById('cartCount').textContent = cart.reduce((s, i) => s + (i.quantity || 1), 0);
+          
+          const itemsContainer = document.getElementById('cartItems');
+          
+          // 空购物车
+          if (cart.length === 0) {
+              itemsContainer.innerHTML = `
+                  <div class="empty-cart">
+                      <div class="empty-cart-icon">🛒</div>
+                      <p>购物车是空的</p>
+                      <p style="margin-top:10px;color:#999;font-size:14px;">快去添加心仪的商品吧！</p>
+                  </div>
+              `;
+          } else {
+              // 渲染购物车商品
+              itemsContainer.innerHTML = cart.map(item => `
+                  <div class="cart-item">
+                      <img src="${item.image}" class="cart-item-image" onerror="this.src='https://via.placeholder.com/70x70?text=${item.name.substring(0,2)}'">
+                      <div class="cart-item-info">
+                          <div class="cart-item-name">${item.name}</div>
+                          <div class="cart-item-price">¥${item.price}</div>
+                          <div class="cart-item-quantity">
+                              <button class="qty-btn" onclick="changeQty(${item.id}, -1)">-</button>
+                              <span>${item.quantity}</span>
+                              <button class="qty-btn" onclick="changeQty(${item.id}, 1)">+</button>
+                          </div>
+                      </div>
+                      <button class="cart-item-remove" onclick="removeItem(${item.id})">🗑️</button>
+                  </div>
+              `).join('');
+          }
+          
+          // 更新总计金额
+          const total = cart.reduce((sum, item) => sum + (item.price * item.quantity), 0);
+          document.getElementById('totalPrice').textContent = `¥${total.toFixed(2)}`;
+      }
+
+      // 修改商品数量
+      function changeQty(id, delta) {
+          const item = cart.find(x => x.id === id);
+          if (!item) return;
+          
+          item.quantity += delta;
+          
+          // 数量小于等于0则移除
+          if (item.quantity <= 0) {
+              removeItem(id);
+          } else {
+              // 保存并更新UI
+              localStorage.setItem('boutiqueCart', JSON.stringify(cart));
+              updateCartUI();
+          }
+      }
+
+      // 移除购物车商品
+      function removeItem(id) {
+          cart = cart.filter(item => item.id !== id);
+          localStorage.setItem('boutiqueCart', JSON.stringify(cart));
+          updateCartUI();
+          showToast('已移除商品');
+      }
+
+      // 切换购物车显示/隐藏
+      function toggleCart() {
+          document.getElementById('cartSidebar').classList.toggle('open');
+          document.getElementById('cartOverlay').classList.toggle('open');
+      }
+
+      // 结算功能
+      function checkout() {
+          if (cart.length === 0) {
+              showToast('购物车是空的');
+              return;
+          }
+          
+          const total = cart.reduce((sum, item) => sum + (item.price * item.quantity), 0);
+          const itemList = cart.map(item => `${item.name} x ${item.quantity} ¥${item.price * item.quantity}`).join('\n');
+          
+          alert(`订单确认：\n\n${itemList}\n\n总计：¥${total.toFixed(2)}\n\n感谢您的购买！订单已提交。`);
+          
+          // 清空购物车
+          cart = [];
+          localStorage.setItem('boutiqueCart', JSON.stringify(cart));
+          updateCartUI();
+          toggleCart();
+      }
+
+      // 显示提示消息
+      function showToast(msg) {
+          const toast = document.createElement('div');
+          toast.style.cssText = `
+              position: fixed;
+              bottom: 100px;
+              left: 50%;
+              transform: translateX(-50%);
+              background: linear-gradient(90deg, #f39c12, #e67e22);
+              color: #fff;
+              padding: 12px 30px;
+              border-radius: 25px;
+              z-index: 3000;
+              animation: fadeInOut 2s ease;
+              font-size: 14px;
+          `;
+          toast.textContent = msg;
+          document.body.appendChild(toast);
+          
+          // 2秒后移除
+          setTimeout(() => {
+              toast.remove();
+          }, 2000);
+      }
+    </script>
+  </body>
+</html>

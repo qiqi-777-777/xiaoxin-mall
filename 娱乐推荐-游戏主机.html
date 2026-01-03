@@ -1,0 +1,801 @@
+﻿<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>游戏主机专区 - 娱乐推荐</title>
+    <style>
+* { margin: 0; padding: 0; box-sizing: border-box; }
+body {
+    font-family: 'Microsoft YaHei', sans-serif;
+    background: linear-gradient(135deg, #0a0a1a 0%, #1a1a3e 50%, #0f0f2a 100%);
+    color: #fff;
+    min-height: 100vh;
+}
+.container { max-width: 1200px; margin: 0 auto; padding: 0 20px; }
+
+/* 头部 */
+.header {
+    background: rgba(0,20,40,0.8);
+    backdrop-filter: blur(15px);
+    border-bottom: 1px solid rgba(0,212,255,0.2);
+    position: sticky;
+    top: 0;
+    z-index: 100;
+}
+.header .container {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    height: 70px;
+}
+.logo {
+    font-size: 26px;
+    font-weight: bold;
+    background: linear-gradient(90deg, #00d4ff, #00ff88);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    text-shadow: 0 0 30px rgba(0,212,255,0.5);
+}
+.back-btn {
+    text-decoration: none;
+    color: #00d4ff;
+    font-size: 14px;
+    padding: 10px 20px;
+    border: 1px solid rgba(0,212,255,0.4);
+    border-radius: 25px;
+    transition: all 0.3s;
+    margin-right: 15px;
+}
+.back-btn:hover {
+    background: rgba(0,212,255,0.2);
+    box-shadow: 0 0 20px rgba(0,212,255,0.4);
+}
+.nav { display: flex; gap: 30px; }
+.nav-link {
+    text-decoration: none;
+    color: #888;
+    font-size: 15px;
+    transition: all 0.3s;
+    position: relative;
+    padding: 5px 0;
+}
+.nav-link:hover, .nav-link.active { color: #00d4ff; }
+.nav-link.active::after {
+    content: '';
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    width: 100%;
+    height: 2px;
+    background: linear-gradient(90deg, #00d4ff, #00ff88);
+    box-shadow: 0 0 10px #00d4ff;
+}
+.cart-icon {
+    text-decoration: none;
+    color: #fff;
+    font-size: 20px;
+    position: relative;
+}
+.cart-count {
+    position: absolute;
+    top: -8px;
+    right: -10px;
+    background: linear-gradient(90deg, #ff006e, #fb5607);
+    color: #fff;
+    font-size: 12px;
+    padding: 2px 6px;
+    border-radius: 10px;
+    min-width: 18px;
+    text-align: center;
+}
+
+/* 主视觉Banner */
+.hero-banner {
+    position: relative;
+    height: 160px;
+    overflow: hidden;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+.hero-banner::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: 
+        radial-gradient(circle at 20% 50%, rgba(0,212,255,0.15) 0%, transparent 50%),
+        radial-gradient(circle at 80% 50%, rgba(0,255,136,0.15) 0%, transparent 50%),
+        linear-gradient(180deg, transparent 0%, rgba(0,0,0,0.5) 100%);
+}
+.hero-content {
+    position: relative;
+    z-index: 1;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 40px;
+    width: 100%;
+    padding: 0 40px;
+}
+.hero-icon {
+    animation: float 3s ease-in-out infinite;
+    filter: drop-shadow(0 0 20px rgba(0,212,255,0.5));
+    flex-shrink: 0;
+}
+@keyframes float {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-10px); }
+}
+.hero-left, .hero-right {
+    text-align: center;
+}
+.hero-title {
+    font-size: 32px;
+    font-weight: bold;
+    background: linear-gradient(90deg, #00d4ff, #00ff88, #00d4ff);
+    background-size: 200% auto;
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    animation: shine 3s linear infinite;
+    white-space: nowrap;
+}
+@keyframes shine {
+    to { background-position: 200% center; }
+}
+.hero-subtitle {
+    color: #aaa;
+    font-size: 14px;
+    letter-spacing: 2px;
+    white-space: nowrap;
+}
+
+/* 品牌筛选 */
+.brand-filter {
+    padding: 30px 0;
+    border-bottom: 1px solid rgba(255,255,255,0.1);
+}
+.brand-filter .container {
+    display: flex;
+    justify-content: center;
+    gap: 15px;
+    flex-wrap: wrap;
+}
+.brand-btn {
+    padding: 10px 25px;
+    border: 1px solid rgba(0,212,255,0.3);
+    border-radius: 20px;
+    background: rgba(0,212,255,0.05);
+    color: #aaa;
+    cursor: pointer;
+    transition: all 0.3s;
+    font-size: 14px;
+}
+.brand-btn:hover, .brand-btn.active {
+    background: linear-gradient(90deg, rgba(0,212,255,0.3), rgba(0,255,136,0.3));
+    border-color: #00d4ff;
+    color: #fff;
+    box-shadow: 0 0 20px rgba(0,212,255,0.3);
+}
+
+/* 商品统计 */
+.stats-bar {
+    padding: 20px 0;
+    display: flex;
+    justify-content: center;
+    gap: 50px;
+}
+.stat-item {
+    text-align: center;
+}
+.stat-num {
+    font-size: 28px;
+    font-weight: bold;
+    background: linear-gradient(90deg, #00d4ff, #00ff88);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+}
+.stat-label {
+    font-size: 12px;
+    color: #666;
+    margin-top: 5px;
+}
+
+/* 主内容区布局 */
+.main-content {
+    display: flex;
+    gap: 25px;
+    padding: 40px 0 60px;
+}
+
+/* 侧边栏 */
+.sidebar {
+    width: 200px;
+    flex-shrink: 0;
+}
+.sidebar-card {
+    background: linear-gradient(145deg, rgba(0,30,60,0.6), rgba(0,20,40,0.8));
+    border: 1px solid rgba(0,212,255,0.2);
+    border-radius: 12px;
+    padding: 20px;
+    position: sticky;
+    top: 90px;
+}
+.sidebar-title {
+    font-size: 14px;
+    color: #00d4ff;
+    margin-bottom: 20px;
+    padding-bottom: 10px;
+    border-bottom: 1px solid rgba(0,212,255,0.2);
+}
+.feature-item {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 12px 0;
+    border-bottom: 1px solid rgba(255,255,255,0.05);
+}
+.feature-item:last-child {
+    border-bottom: none;
+}
+.feature-icon {
+    width: 36px;
+    height: 36px;
+    background: linear-gradient(135deg, rgba(0,212,255,0.2), rgba(0,255,136,0.2));
+    border: 1px solid rgba(0,212,255,0.3);
+    border-radius: 8px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+}
+.feature-icon svg {
+    width: 18px;
+    height: 18px;
+}
+.feature-text {
+    font-size: 12px;
+    color: #888;
+    line-height: 1.4;
+}
+.feature-text strong {
+    display: block;
+    color: #fff;
+    font-size: 13px;
+    margin-bottom: 2px;
+}
+
+/* 商品列表 */
+.products-area {
+    flex: 1;
+}
+.products { padding: 40px 0 60px; }
+.product-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 25px;
+}
+.product-card {
+    background: linear-gradient(145deg, rgba(0,30,60,0.6), rgba(0,20,40,0.8));
+    border: 1px solid rgba(0,212,255,0.15);
+    border-radius: 16px;
+    overflow: hidden;
+    transition: all 0.4s;
+    cursor: pointer;
+    position: relative;
+}
+.product-card::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: -100%;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(90deg, transparent, rgba(0,212,255,0.1), transparent);
+    transition: left 0.5s;
+}
+.product-card:hover::before {
+    left: 100%;
+}
+.product-card:hover {
+    transform: translateY(-8px);
+    border-color: #00d4ff;
+    box-shadow: 0 15px 40px rgba(0,212,255,0.25), 0 0 30px rgba(0,212,255,0.1);
+}
+.product-badge {
+    position: absolute;
+    top: 15px;
+    left: 15px;
+    padding: 5px 12px;
+    background: linear-gradient(90deg, #ff006e, #fb5607);
+    border-radius: 15px;
+    font-size: 11px;
+    font-weight: bold;
+    z-index: 2;
+}
+.product-image-wrap {
+    position: relative;
+    height: 200px;
+    background: linear-gradient(180deg, rgba(0,50,80,0.3), rgba(0,20,40,0.5));
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+}
+.product-image {
+    max-width: 85%;
+    max-height: 85%;
+    object-fit: contain;
+    transition: transform 0.4s;
+}
+.product-card:hover .product-image {
+    transform: scale(1.08);
+}
+.product-info { padding: 20px; }
+.product-brand {
+    font-size: 11px;
+    color: #00d4ff;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    margin-bottom: 8px;
+}
+.product-name {
+    font-size: 15px;
+    color: #fff;
+    margin-bottom: 10px;
+    line-height: 1.4;
+    height: 42px;
+    overflow: hidden;
+}
+.product-specs {
+    display: flex;
+    gap: 8px;
+    margin-bottom: 12px;
+    flex-wrap: wrap;
+}
+.spec-tag {
+    padding: 3px 8px;
+    background: rgba(0,212,255,0.1);
+    border: 1px solid rgba(0,212,255,0.2);
+    border-radius: 4px;
+    font-size: 10px;
+    color: #00d4ff;
+}
+.product-price-row {
+    display: flex;
+    align-items: baseline;
+    gap: 10px;
+    margin-bottom: 15px;
+}
+.product-price {
+    font-size: 24px;
+    font-weight: bold;
+    background: linear-gradient(90deg, #00d4ff, #00ff88);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+}
+.product-original-price {
+    color: #555;
+    font-size: 13px;
+    text-decoration: line-through;
+}
+.product-discount {
+    padding: 2px 6px;
+    background: rgba(255,0,110,0.2);
+    border-radius: 4px;
+    font-size: 11px;
+    color: #ff006e;
+}
+.add-cart-btn {
+    width: 100%;
+    background: linear-gradient(90deg, #00d4ff, #00ff88);
+    color: #000;
+    border: none;
+    padding: 12px;
+    border-radius: 8px;
+    cursor: pointer;
+    font-size: 14px;
+    font-weight: bold;
+    transition: all 0.3s;
+}
+.add-cart-btn:hover {
+    box-shadow: 0 0 25px rgba(0,212,255,0.5);
+    transform: scale(1.02);
+}
+
+/* 弹窗 */
+.modal {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0,0,0,0.85);
+    z-index: 300;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    opacity: 0;
+    visibility: hidden;
+    transition: all 0.3s;
+}
+.modal.open { opacity: 1; visibility: visible; }
+.modal-content {
+    background: linear-gradient(145deg, #0a1628, #0f2035);
+    border: 1px solid rgba(0,212,255,0.3);
+    border-radius: 20px;
+    max-width: 750px;
+    width: 90%;
+    max-height: 85vh;
+    overflow-y: auto;
+    position: relative;
+    box-shadow: 0 0 50px rgba(0,212,255,0.2);
+}
+.modal-close {
+    position: absolute;
+    top: 15px;
+    right: 15px;
+    background: rgba(255,255,255,0.1);
+    border: none;
+    font-size: 20px;
+    cursor: pointer;
+    color: #888;
+    width: 36px;
+    height: 36px;
+    border-radius: 50%;
+    z-index: 10;
+    transition: all 0.3s;
+}
+.modal-close:hover {
+    background: rgba(0,212,255,0.3);
+    color: #fff;
+}
+.modal-body { display: flex; padding: 30px; gap: 30px; }
+.modal-image-wrap {
+    width: 300px;
+    height: 300px;
+    background: linear-gradient(145deg, rgba(0,50,80,0.3), rgba(0,20,40,0.5));
+    border-radius: 15px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+}
+.modal-image { max-width: 90%; max-height: 90%; object-fit: contain; }
+.modal-info { flex: 1; }
+.modal-brand {
+    font-size: 12px;
+    color: #00d4ff;
+    text-transform: uppercase;
+    letter-spacing: 2px;
+    margin-bottom: 10px;
+}
+.modal-name { font-size: 22px; color: #fff; margin-bottom: 15px; line-height: 1.4; }
+.modal-price {
+    font-size: 32px;
+    background: linear-gradient(90deg, #00d4ff, #00ff88);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    font-weight: bold;
+    margin-bottom: 5px;
+}
+.modal-original { color: #555; font-size: 14px; text-decoration: line-through; margin-bottom: 20px; }
+.modal-desc { color: #aaa; line-height: 1.8; margin-bottom: 20px; font-size: 14px; }
+.modal-specs {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-bottom: 25px;
+}
+.modal-spec {
+    padding: 6px 12px;
+    background: rgba(0,212,255,0.1);
+    border: 1px solid rgba(0,212,255,0.2);
+    border-radius: 6px;
+    font-size: 12px;
+    color: #00d4ff;
+}
+.modal-add-btn {
+    background: linear-gradient(90deg, #00d4ff, #00ff88);
+    color: #000;
+    border: none;
+    padding: 14px 50px;
+    font-size: 15px;
+    font-weight: bold;
+    border-radius: 10px;
+    cursor: pointer;
+    transition: all 0.3s;
+}
+.modal-add-btn:hover {
+    box-shadow: 0 0 30px rgba(0,212,255,0.5);
+}
+
+/* 页脚 */
+.footer {
+    padding: 40px 0;
+    border-top: 1px solid rgba(0,212,255,0.1);
+    text-align: center;
+    background: rgba(0,10,20,0.5);
+}
+.footer p { color: #555; font-size: 13px; }
+
+/* 响应式 */
+@media (max-width: 992px) {
+    .product-grid { grid-template-columns: repeat(2, 1fr); }
+    .nav { display: none; }
+    .hero-title { font-size: 32px; }
+    .sidebar { display: none; }
+    .main-content .container { display: block !important; }
+}
+@media (max-width: 768px) {
+    .modal-body { flex-direction: column; }
+    .modal-image-wrap { width: 100%; height: 220px; }
+    .stats-bar { gap: 30px; }
+}
+@media (max-width: 576px) {
+    .product-grid { grid-template-columns: 1fr; }
+    .brand-filter .container { gap: 10px; }
+    .brand-btn { padding: 8px 16px; font-size: 12px; }
+}
+    </style>
+</head>
+<body>
+    <header class="header">
+        <div class="container">
+            <a href="娱乐推荐.html" class="back-btn">← 返回娱乐推荐</a>
+            <div class="logo">🎮 游戏主机专区</div>
+            <nav class="nav">
+                <a href="娱乐推荐.html" class="nav-link">首页</a>
+                <a href="娱乐推荐-游戏主机.html" class="nav-link active">游戏主机</a>
+                <a href="娱乐推荐-模型手办.html" class="nav-link">模型手办</a>
+            </nav>
+            <a href="娱乐推荐-购物车.html" class="cart-icon">
+                🛒 <span class="cart-count" id="cartCount">0</span>
+            </a>
+        </div>
+    </header>
+
+    <section class="hero-banner">
+        <div class="hero-content">
+            <div class="hero-left">
+                <h1 class="hero-title">次世代游戏体验</h1>
+            </div>
+            <div class="hero-icon">
+                <svg width="90" height="90" viewBox="0 0 100 100" fill="none">
+                    <rect x="15" y="30" width="70" height="45" rx="12" stroke="url(#grad1)" stroke-width="2" fill="rgba(0,212,255,0.1)"/>
+                    <circle cx="35" cy="52" r="8" stroke="#00d4ff" stroke-width="2" fill="none"/>
+                    <circle cx="65" cy="52" r="3" fill="#00ff88"/>
+                    <circle cx="72" cy="45" r="3" fill="#ff006e"/>
+                    <circle cx="72" cy="59" r="3" fill="#00d4ff"/>
+                    <circle cx="79" cy="52" r="3" fill="#ffcc00"/>
+                    <rect x="30" y="42" width="10" height="2" rx="1" fill="#00d4ff"/>
+                    <rect x="34" y="38" width="2" height="10" rx="1" fill="#00d4ff"/>
+                    <path d="M15 45 Q5 52 15 60" stroke="#00d4ff" stroke-width="2" fill="none"/>
+                    <path d="M85 45 Q95 52 85 60" stroke="#00ff88" stroke-width="2" fill="none"/>
+                    <defs>
+                        <linearGradient id="grad1" x1="0%" y1="0%" x2="100%" y2="0%">
+                            <stop offset="0%" style="stop-color:#00d4ff"/>
+                            <stop offset="100%" style="stop-color:#00ff88"/>
+                        </linearGradient>
+                    </defs>
+                </svg>
+            </div>
+            <div class="hero-right">
+                <p class="hero-subtitle">畅玩无限可能 · 开启全新世界</p>
+            </div>
+        </div>
+    </section>
+
+    <section class="brand-filter">
+        <div class="container">
+            <button class="brand-btn active" onclick="filterBrand('all')">全部主机</button>
+            <button class="brand-btn" onclick="filterBrand('playstation')">PlayStation</button>
+            <button class="brand-btn" onclick="filterBrand('nintendo')">Nintendo</button>
+            <button class="brand-btn" onclick="filterBrand('xbox')">Xbox</button>
+            <button class="brand-btn" onclick="filterBrand('pc')">PC掌机</button>
+        </div>
+    </section>
+
+    <section class="stats-bar">
+        <div class="stat-item">
+            <div class="stat-num">6</div>
+            <div class="stat-label">热门主机</div>
+        </div>
+        <div class="stat-item">
+            <div class="stat-num">4</div>
+            <div class="stat-label">知名品牌</div>
+        </div>
+        <div class="stat-item">
+            <div class="stat-num">100%</div>
+            <div class="stat-label">正品保障</div>
+        </div>
+    </section>
+
+    <section class="main-content">
+        <div class="container" style="display:flex;gap:25px;">
+            <aside class="sidebar">
+                <div class="sidebar-card">
+                    <div class="sidebar-title">服务保障</div>
+                    <div class="feature-item">
+                        <div class="feature-icon">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="#00d4ff" stroke-width="2">
+                                <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/>
+                            </svg>
+                        </div>
+                        <div class="feature-text">
+                            <strong>正品保障</strong>
+                            官方授权渠道
+                        </div>
+                    </div>
+                    <div class="feature-item">
+                        <div class="feature-icon">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="#00ff88" stroke-width="2">
+                                <rect x="1" y="3" width="15" height="13"/>
+                                <polygon points="16 8 20 8 23 11 23 16 16 16 16 8"/>
+                                <circle cx="5.5" cy="18.5" r="2.5"/>
+                                <circle cx="18.5" cy="18.5" r="2.5"/>
+                            </svg>
+                        </div>
+                        <div class="feature-text">
+                            <strong>极速发货</strong>
+                            24小时内发出
+                        </div>
+                    </div>
+                    <div class="feature-item">
+                        <div class="feature-icon">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="#00d4ff" stroke-width="2">
+                                <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/>
+                                <polyline points="14 2 14 8 20 8"/>
+                                <line x1="16" y1="13" x2="8" y2="13"/>
+                                <line x1="16" y1="17" x2="8" y2="17"/>
+                                <polyline points="10 9 9 9 8 9"/>
+                            </svg>
+                        </div>
+                        <div class="feature-text">
+                            <strong>全国联保</strong>
+                            官方售后服务
+                        </div>
+                    </div>
+                    <div class="feature-item">
+                        <div class="feature-icon">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="#00ff88" stroke-width="2">
+                                <circle cx="12" cy="12" r="10"/>
+                                <polyline points="12 6 12 12 16 14"/>
+                            </svg>
+                        </div>
+                        <div class="feature-text">
+                            <strong>7天无理由</strong>
+                            放心购买
+                        </div>
+                    </div>
+                </div>
+            </aside>
+            <div class="products-area">
+                <div class="product-grid" id="productGrid"></div>
+            </div>
+        </div>
+    </section>
+
+    <div class="modal" id="productModal">
+        <div class="modal-content">
+            <button class="modal-close" onclick="closeModal()">✕</button>
+            <div class="modal-body" id="modalBody"></div>
+        </div>
+    </div>
+
+    <footer class="footer">
+        <div class="container">
+            <p>© 2025 娱乐推荐 - 游戏主机专区 | 正品保障 · 极速发货</p>
+        </div>
+    </footer>
+
+    <script>
+const products = [
+    { id: 1, name: 'PlayStation 5 光驱版', price: 3899, originalPrice: 4299, image: 'img/PlayStation 5 光驱版.png', brand: 'playstation', badge: '热卖', specs: ['4K游戏', '超高速SSD', 'DualSense'], desc: '次世代游戏主机，超高速SSD，4K游戏体验，DualSense触觉反馈手柄，带来前所未有的沉浸式游戏体验。' },
+    { id: 2, name: 'PlayStation 5 数字版', price: 3099, originalPrice: 3499, image: 'img/PlayStation 5 数字版.png', brand: 'playstation', badge: '性价比', specs: ['无光驱', '轻薄设计', '数字游戏'], desc: '无光驱设计，更轻薄，全数字游戏体验，性价比之选，享受同样的次世代游戏性能。' },
+    { id: 3, name: 'Nintendo Switch OLED 马力欧红蓝', price: 2599, originalPrice: 2799, image: 'img/Nintendo Switch OLED 马力欧红蓝.png', brand: 'nintendo', badge: '经典', specs: ['7寸OLED', '三模式', '家庭娱乐'], desc: '7英寸OLED屏幕，支持三种游戏模式，家庭娱乐首选，马力欧经典配色。' },
+    { id: 4, name: 'Nintendo Switch Lite', price: 1399, originalPrice: 1599, image: 'img/Nintendo Switch Lite.png', brand: 'nintendo', badge: '便携', specs: ['轻便掌机', '多彩配色', '续航持久'], desc: '轻便掌机，专为掌机游戏设计，多彩配色可选，随时随地畅玩任天堂游戏。' },
+    { id: 5, name: 'Xbox Series X 1TB 黑色', price: 3799, originalPrice: 3999, image: 'img/Xbox Series X 1TB 黑色.png', brand: 'xbox', badge: '旗舰', specs: ['12T算力', '真4K', 'Game Pass'], desc: '12T算力，真4K游戏，向下兼容，Game Pass海量游戏库，微软次世代旗舰主机。' },
+    { id: 6, name: 'Xbox Series S', price: 2399, originalPrice: 2599, image: 'img/Xbox Series S.png', brand: 'xbox', badge: '入门', specs: ['小巧机身', '1440P', '数字版'], desc: '小巧机身，1440P游戏，数字版主机，入门首选，同样享受Game Pass服务。' }
+];
+
+let currentFilter = 'all';
+
+function renderProducts(filter = 'all') {
+    const filtered = filter === 'all' ? products : products.filter(p => p.brand === filter);
+    document.getElementById('productGrid').innerHTML = filtered.map(p => `
+        <div class="product-card" onclick="showDetail(${p.id})">
+            ${p.badge ? `<div class="product-badge">${p.badge}</div>` : ''}
+            <div class="product-image-wrap">
+                <img src="${p.image}" alt="${p.name}" class="product-image">
+            </div>
+            <div class="product-info">
+                <div class="product-brand">${p.brand}</div>
+                <div class="product-name">${p.name}</div>
+                <div class="product-specs">
+                    ${p.specs.map(s => `<span class="spec-tag">${s}</span>`).join('')}
+                </div>
+                <div class="product-price-row">
+                    <span class="product-price">¥${p.price}</span>
+                    <span class="product-original-price">¥${p.originalPrice}</span>
+                    <span class="product-discount">-${Math.round((1 - p.price/p.originalPrice)*100)}%</span>
+                </div>
+                <button class="add-cart-btn" onclick="event.stopPropagation();addToCart('${p.name}')">加入购物车</button>
+            </div>
+        </div>
+    `).join('');
+}
+
+function filterBrand(brand) {
+    currentFilter = brand;
+    document.querySelectorAll('.brand-btn').forEach(btn => btn.classList.remove('active'));
+    event.target.classList.add('active');
+    renderProducts(brand);
+}
+
+function showDetail(id) {
+    const p = products.find(x => x.id === id);
+    document.getElementById('modalBody').innerHTML = `
+        <div class="modal-image-wrap">
+            <img src="${p.image}" alt="${p.name}" class="modal-image">
+        </div>
+        <div class="modal-info">
+            <div class="modal-brand">${p.brand}</div>
+            <h2 class="modal-name">${p.name}</h2>
+            <div class="modal-price">¥${p.price}</div>
+            <div class="modal-original">原价：¥${p.originalPrice}</div>
+            <p class="modal-desc">${p.desc}</p>
+            <div class="modal-specs">
+                ${p.specs.map(s => `<span class="modal-spec">${s}</span>`).join('')}
+            </div>
+            <button class="modal-add-btn" onclick="addToCart('${p.name}');closeModal()">立即加入购物车</button>
+        </div>
+    `;
+    document.getElementById('productModal').classList.add('open');
+}
+
+function closeModal() {
+    document.getElementById('productModal').classList.remove('open');
+}
+
+function addToCart(name) {
+    const p = products.find(x => x.name === name);
+    if (!p) return;
+    let cart = JSON.parse(localStorage.getItem('entertainmentCart') || '[]');
+    const existing = cart.find(item => item.name === name);
+    if (existing) existing.quantity++;
+    else cart.push({ name: p.name, price: p.price, image: p.image, quantity: 1, desc: p.desc });
+    localStorage.setItem('entertainmentCart', JSON.stringify(cart));
+    updateCartCount();
+    showToast('已添加到购物车：' + name);
+}
+
+function showToast(msg) {
+    const t = document.createElement('div');
+    t.style.cssText = 'position:fixed;bottom:100px;left:50%;transform:translateX(-50%);background:linear-gradient(90deg,#00d4ff,#00ff88);color:#000;padding:12px 30px;border-radius:25px;z-index:1000;font-weight:bold;animation:fadeInOut 2s ease';
+    t.textContent = msg;
+    document.body.appendChild(t);
+    setTimeout(() => t.remove(), 2000);
+}
+
+function updateCartCount() {
+    const saved = localStorage.getItem('entertainmentCart');
+    if (saved) {
+        const cart = JSON.parse(saved);
+        const count = cart.reduce((s, i) => s + (i.quantity || 1), 0);
+        document.getElementById('cartCount').textContent = count;
+    }
+}
+
+const style = document.createElement('style');
+style.textContent = '@keyframes fadeInOut{0%{opacity:0;transform:translateX(-50%) translateY(20px)}20%,80%{opacity:1;transform:translateX(-50%) translateY(0)}100%{opacity:0;transform:translateX(-50%) translateY(-20px)}}';
+document.head.appendChild(style);
+
+renderProducts();
+updateCartCount();
+    </script>
+</body>
+</html>

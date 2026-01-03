@@ -1,0 +1,369 @@
+﻿<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>购物车 - 小哲优品</title>
+    <style>
+* { margin: 0; padding: 0; box-sizing: border-box; }
+body { font-family: 'Microsoft YaHei', 'PingFang SC', sans-serif; background-color: #f5f5f5; color: #333; }
+.container { max-width: 1200px; margin: 0 auto; padding: 0 20px; }
+.header { background: #fff; box-shadow: 0 2px 10px rgba(0,0,0,0.1); position: sticky; top: 0; z-index: 100; }
+.header .container { display: flex; align-items: center; justify-content: space-between; height: 70px; }
+.logo { font-size: 24px; font-weight: bold; color: #e74c3c; text-decoration: none; }
+.nav { display: flex; gap: 30px; }
+.nav-link { text-decoration: none; color: #333; font-size: 15px; transition: color 0.3s; }
+.nav-link:hover, .nav-link.active { color: #e74c3c; }
+.header-right { display: flex; align-items: center; gap: 20px; }
+.cart-icon { cursor: pointer; font-size: 20px; position: relative; text-decoration: none; color: #333; }
+.cart-icon.active { color: #e74c3c; }
+.cart-count { position: absolute; top: -8px; right: -8px; background: #e74c3c; color: #fff; font-size: 12px; padding: 2px 6px; border-radius: 10px; }
+.back-btn { text-decoration: none; color: #666; font-size: 14px; padding: 8px 16px; border: 1px solid #ddd; border-radius: 20px; transition: all 0.3s; margin-right: 15px; }
+.back-btn:hover { background: #e74c3c; color: #fff; border-color: #e74c3c; }
+.product-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 25px; }
+.product-card { background: #fff; border-radius: 10px; overflow: hidden; box-shadow: 0 2px 10px rgba(0,0,0,0.08); transition: transform 0.3s, box-shadow 0.3s; cursor: pointer; text-decoration: none; color: inherit; }
+.product-card:hover { transform: translateY(-5px); box-shadow: 0 5px 20px rgba(0,0,0,0.15); }
+.product-image { width: 100%; height: 200px; object-fit: cover; }
+.product-info { padding: 15px; }
+.product-name { font-size: 14px; color: #333; margin-bottom: 8px; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+.product-price { color: #e74c3c; font-size: 18px; font-weight: bold; }
+.product-original-price { color: #999; font-size: 13px; text-decoration: line-through; margin-left: 8px; }
+.section-title { text-align: center; font-size: 28px; margin-bottom: 30px; color: #333; }
+.footer { background: #333; color: #fff; padding: 50px 0 20px; margin-top: 50px; }
+.footer-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 40px; margin-bottom: 30px; }
+.footer-col h4 { font-size: 16px; margin-bottom: 20px; }
+.footer-col p { color: #aaa; line-height: 1.8; font-size: 14px; }
+.footer-col a { display: block; color: #aaa; text-decoration: none; margin-bottom: 10px; font-size: 14px; transition: color 0.3s; }
+.footer-col a:hover { color: #fff; }
+.social-links { display: flex; gap: 15px; }
+.footer-bottom { text-align: center; padding-top: 20px; border-top: 1px solid #444; color: #aaa; font-size: 14px; }
+
+
+/* 购物车页面样式 */
+.cart-page { padding: 40px 0; min-height: 60vh; background: linear-gradient(180deg, #f8f9fa 0%, #fff 100%); }
+.page-title { font-size: 28px; margin-bottom: 30px; color: #333; font-weight: 600; display: flex; align-items: center; gap: 10px; }
+.page-title::before { content: '🛒'; font-size: 24px; }
+.cart-table { background: #fff; border-radius: 16px; overflow: hidden; box-shadow: 0 4px 20px rgba(0, 0, 0, 0.08); }
+.cart-header-row { display: flex; align-items: center; padding: 18px 25px; background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); font-size: 14px; color: #fff; font-weight: 500; }
+.col-check { width: 50px; }
+.col-product { flex: 1; }
+.col-price { width: 120px; text-align: center; }
+.col-quantity { width: 150px; text-align: center; }
+.col-subtotal { width: 120px; text-align: center; }
+.col-action { width: 80px; text-align: center; }
+.cart-item-row { display: flex; align-items: center; padding: 25px; border-bottom: 1px solid #f0f0f0; transition: all 0.3s ease; }
+.cart-item-row:hover { background: #fafbfc; }
+.cart-item-row:last-child { border-bottom: none; }
+.item-check { width: 50px; }
+.item-check input[type="checkbox"] { width: 20px; height: 20px; cursor: pointer; accent-color: #667eea; }
+.item-product { flex: 1; display: flex; gap: 20px; }
+.item-image { width: 100px; height: 100px; object-fit: cover; border-radius: 12px; border: 1px solid #eee; transition: transform 0.3s; }
+.item-image:hover { transform: scale(1.05); }
+.item-info { display: flex; flex-direction: column; justify-content: center; gap: 8px; }
+.item-name { font-size: 15px; color: #333; font-weight: 500; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; text-decoration: none; transition: color 0.3s; }
+.item-name:hover { color: #667eea; }
+.item-source { display: inline-block; font-size: 11px; color: #fff; background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); padding: 3px 10px; border-radius: 12px; font-weight: 500; }
+.item-price { width: 120px; text-align: center; color: #666; font-size: 15px; }
+.item-quantity { width: 150px; display: flex; justify-content: center; }
+.quantity-box { display: flex; align-items: center; border: 1px solid #e0e0e0; border-radius: 8px; overflow: hidden; }
+.quantity-box .qty-btn { width: 36px; height: 36px; border: none; background: #f8f9fa; cursor: pointer; font-size: 18px; color: #666; transition: all 0.2s; }
+.quantity-box .qty-btn:hover { background: #667eea; color: #fff; }
+.quantity-box input { width: 50px; height: 36px; border: none; border-left: 1px solid #e0e0e0; border-right: 1px solid #e0e0e0; text-align: center; font-size: 15px; color: #333; }
+.quantity-box input:focus { outline: none; }
+.item-subtotal { width: 120px; text-align: center; color: #e74c3c; font-weight: 600; font-size: 17px; }
+.item-action { width: 80px; text-align: center; }
+.btn-remove { background: none; border: 1px solid #ddd; color: #999; cursor: pointer; font-size: 13px; padding: 6px 12px; border-radius: 6px; transition: all 0.3s; }
+.btn-remove:hover { border-color: #e74c3c; color: #e74c3c; background: #fff5f5; }
+
+
+.cart-settlement { display: flex; justify-content: space-between; align-items: center; background: #fff; padding: 25px 30px; margin-top: 20px; border-radius: 16px; position: sticky; bottom: 20px; box-shadow: 0 -4px 30px rgba(0, 0, 0, 0.1); }
+.settlement-left { display: flex; align-items: center; gap: 25px; }
+.settlement-left label { display: flex; align-items: center; gap: 8px; cursor: pointer; color: #666; font-size: 14px; }
+.settlement-left label input { width: 18px; height: 18px; accent-color: #667eea; }
+.btn-delete { background: none; border: 1px solid #ddd; color: #666; cursor: pointer; padding: 8px 16px; border-radius: 6px; font-size: 13px; transition: all 0.3s; }
+.btn-delete:hover { border-color: #e74c3c; color: #e74c3c; background: #fff5f5; }
+.settlement-right { display: flex; align-items: center; gap: 35px; }
+.selected-info { color: #666; font-size: 14px; }
+.selected-info span { color: #667eea; font-weight: 600; font-size: 18px; }
+.total-info { font-size: 14px; color: #666; }
+.total-amount { font-size: 28px; color: #e74c3c; font-weight: 700; }
+.btn-checkout { background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); color: #fff; border: none; padding: 16px 50px; font-size: 16px; font-weight: 600; border-radius: 12px; cursor: pointer; transition: all 0.3s; box-shadow: 0 4px 15px rgba(102, 126, 234, 0.4); }
+.btn-checkout:hover { transform: translateY(-2px); box-shadow: 0 6px 25px rgba(102, 126, 234, 0.5); }
+.empty-cart-page { text-align: center; padding: 100px 20px; background: #fff; border-radius: 16px; box-shadow: 0 4px 20px rgba(0, 0, 0, 0.08); }
+.empty-icon { font-size: 100px; margin-bottom: 25px; opacity: 0.8; }
+.empty-cart-page p { color: #999; font-size: 18px; margin-bottom: 30px; }
+.btn-shopping { display: inline-block; background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); color: #fff; padding: 14px 45px; border-radius: 12px; text-decoration: none; font-weight: 500; transition: all 0.3s; box-shadow: 0 4px 15px rgba(102, 126, 234, 0.4); }
+.btn-shopping:hover { transform: translateY(-2px); box-shadow: 0 6px 25px rgba(102, 126, 234, 0.5); }
+.recommend { padding: 50px 0; }
+.recommend .section-title { font-size: 22px; margin-bottom: 25px; color: #333; }
+.recommend .product-grid { grid-template-columns: repeat(4, 1fr); }
+@media (max-width: 992px) { .recommend .product-grid { grid-template-columns: repeat(2, 1fr); } .cart-settlement { padding: 20px; } .settlement-right { gap: 20px; } }
+@media (max-width: 768px) { .cart-header-row { display: none; } .cart-item-row { flex-wrap: wrap; gap: 15px; padding: 20px; } .item-check { width: 30px; } .item-product { width: calc(100% - 45px); } .item-price, .item-quantity, .item-subtotal, .item-action { width: auto; flex: 1; } .cart-settlement { flex-direction: column; gap: 20px; bottom: 0; border-radius: 16px 16px 0 0; } .settlement-left, .settlement-right { width: 100%; justify-content: space-between; } .btn-checkout { padding: 14px 35px; } .total-amount { font-size: 24px; } .nav { display: none; } .footer-grid { grid-template-columns: 1fr; } }
+    </style>
+</head>
+<body>
+
+    <!-- 顶部导航 -->
+    <header class="header">
+        <div class="container">
+            <a href="小哲优品.html" class="back-btn">← 返回</a>
+            <a href="小哲优品.html" class="logo">小哲优品</a>
+            <nav class="nav">
+                <a href="小哲优品.html" class="nav-link">首页</a>
+                <a href="小哲优品.html#products" class="nav-link">全部商品</a>
+                <a href="小哲优品-新品上市.html" class="nav-link">新品上市</a>
+                <a href="小哲优品-热卖推荐.html" class="nav-link">热卖推荐</a>
+                <a href="娱乐推荐.html" class="nav-link">娱乐推荐</a>
+            </nav>
+            <div class="header-right">
+                <a href="小哲优品-购物车.html" class="cart-icon active">
+                    🛒 <span class="cart-count" id="cartCount">0</span>
+                </a>
+            </div>
+        </div>
+    </header>
+
+    <!-- 购物车主体 -->
+    <section class="cart-page">
+        <div class="container">
+            <h1 class="page-title">我的购物车</h1>
+            <div class="cart-table" id="cartTable">
+                <div class="cart-header-row">
+                    <div class="col-check"><input type="checkbox" id="selectAll" onchange="toggleSelectAll()"></div>
+                    <div class="col-product">商品信息</div>
+                    <div class="col-price">单价</div>
+                    <div class="col-quantity">数量</div>
+                    <div class="col-subtotal">小计</div>
+                    <div class="col-action">操作</div>
+                </div>
+                <div class="cart-body" id="cartBody"></div>
+            </div>
+            <div class="empty-cart-page" id="emptyCart" style="display: none;">
+                <div class="empty-icon">🛒</div>
+                <p>购物车还是空的</p>
+                <a href="小哲优品.html" class="btn-shopping">去购物</a>
+            </div>
+            <div class="cart-settlement" id="settlement">
+                <div class="settlement-left">
+                    <label><input type="checkbox" id="selectAllBottom" onchange="toggleSelectAll()">全选</label>
+                    <button class="btn-delete" onclick="deleteSelected()">删除选中</button>
+                </div>
+                <div class="settlement-right">
+                    <div class="selected-info">已选 <span id="selectedCount">0</span> 件商品</div>
+                    <div class="total-info">合计：<span class="total-amount" id="totalAmount">¥0.00</span></div>
+                    <button class="btn-checkout" onclick="checkout()">去结算</button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 推荐商品 -->
+    <section class="recommend">
+        <div class="container">
+            <h2 class="section-title">为你推荐</h2>
+            <div class="product-grid" id="recommendGrid"></div>
+        </div>
+    </section>
+
+    <!-- 页脚 -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-grid">
+                <div class="footer-col"><h4>关于我们</h4><p>小哲优品致力于为您提供优质的购物体验，精选全球好物，品质保证。</p></div>
+                <div class="footer-col"><h4>客户服务</h4><a href="#">帮助中心</a><a href="#">退换货政策</a><a href="#">配送说明</a><a href="#">联系我们</a></div>
+                <div class="footer-col"><h4>关注我们</h4><div class="social-links"><a href="#">微信</a><a href="#">微博</a><a href="#">抖音</a></div></div>
+            </div>
+            <div class="footer-bottom"><p>© 2025 小哲优品 版权所有</p></div>
+        </div>
+    </footer>
+
+
+    <script>
+// 商品数据
+const products = [
+    { id: 1, name: 'Apple iPhone 15 Pro Max 256GB 原色钛金属', price: 9999, originalPrice: 10999, image: 'https://store.storeimages.cdn-apple.com/8756/as-images.apple.com/is/iphone-15-pro-finish-select-202309-6-1inch-naturaltitanium?wid=300&hei=300&fmt=jpeg&qlt=90', category: 'electronics' },
+    { id: 2, name: '华为 Mate 60 Pro 昆仑玻璃版 512GB', price: 7999, originalPrice: 8499, image: 'img/华为 Mate 60 Pro 昆仑玻璃版 512GB.png', category: 'electronics' },
+    { id: 3, name: '优衣库 男装 轻型羽绒服 保暖外套', price: 499, originalPrice: 799, image: 'https://image.uniqlo.com/UQ/ST3/AsianCommon/imagesgoods/462666/item/goods_09_462666.jpg?width=300', category: 'clothing' },
+    { id: 4, name: 'Nike Air Jordan 1 复古高帮篮球鞋', price: 1299, originalPrice: 1599, image: 'https://static.nike.com/a/images/t_PDP_1280_v1/f_auto,q_auto:eco/99486859-0ff3-46b4-949b-2d16af2ad421/air-jordan-1-retro-high-og-shoes-Pz2V2T.png', category: 'clothing' },
+    { id: 5, name: '戴森 V15 Detect 无线吸尘器', price: 5490, originalPrice: 5990, image: 'https://dyson-h.assetsadobe2.com/is/image/content/dam/dyson/images/products/primary/448798-01.png?$responsive74f6febf-44f1-4a6e-9c00-b57be9e67e1bcropPathE=desktop&fit=stretch,1&wid=300', category: 'home' },
+    { id: 6, name: '宜家 MALM 马尔姆 双人床架 白色', price: 1499, originalPrice: 1799, image: 'img/宜家 MALM 马尔姆 双人床架 白色.png', category: 'home' },
+    { id: 7, name: 'SK-II 神仙水 护肤精华露 230ml', price: 1590, originalPrice: 1790, image: 'img/SK-II 神仙水 护肤精华露 230ml.png', category: 'beauty' },
+    { id: 8, name: '兰蔻 小黑瓶 精华肌底液 100ml', price: 1280, originalPrice: 1480, image: 'img/兰蔻 小黑瓶 精华肌底液 100ml.png', category: 'beauty' },
+    { id: 9, name: '三只松鼠 坚果大礼包 1500g', price: 128, originalPrice: 168, image: 'img/三只松鼠 坚果大礼包 1500g.png', category: 'food' },
+    { id: 10, name: '农夫山泉 东方树叶 乌龙茶 500ml*15瓶', price: 68, originalPrice: 88, image: 'img/农夫山泉 东方树叶 乌龙茶 500ml.png', category: 'food' },
+    { id: 11, name: 'Sony WH-1000XM5 无线降噪耳机', price: 2699, originalPrice: 2999, image: 'img/Sony WH-1000XM5 无线降噪耳机.png', category: 'electronics' },
+    { id: 12, name: "Levi's 501 经典直筒牛仔裤", price: 599, originalPrice: 799, image: 'https://lsco.scene7.com/is/image/lsco/005010114-front-pdp?fmt=jpeg&qlt=70&wid=300', category: 'clothing' }
+];
+
+let selectedItems = new Set();
+let allCartItems = [];
+
+document.addEventListener('DOMContentLoaded', function() {
+    loadAllCarts();
+    renderCartPage();
+    loadRecommendProducts();
+});
+
+function loadAllCarts() {
+    allCartItems = [];
+    const shopCart = localStorage.getItem('cart');
+    if (shopCart) {
+        JSON.parse(shopCart).forEach(item => {
+            allCartItems.push({ ...item, source: 'shop', sourceLabel: '小哲优品' });
+        });
+    }
+    const entertainmentCart = localStorage.getItem('entertainmentCart');
+    if (entertainmentCart) {
+        JSON.parse(entertainmentCart).forEach((item, index) => {
+            let imagePath = item.image;
+            if (imagePath && imagePath.startsWith('img/')) imagePath = imagePath;
+            allCartItems.push({ id: 'ent_' + index, name: item.name, price: item.price, image: imagePath, quantity: item.quantity, desc: item.desc || '', source: 'entertainment', sourceLabel: '娱乐推荐', originalIndex: index });
+        });
+    }
+}
+
+function saveAllCarts() {
+    const shopItems = allCartItems.filter(item => item.source === 'shop');
+    localStorage.setItem('cart', JSON.stringify(shopItems.map(item => ({ id: item.id, name: item.name, price: item.price, image: item.image, quantity: item.quantity, category: item.category }))));
+    const entItems = allCartItems.filter(item => item.source === 'entertainment');
+    localStorage.setItem('entertainmentCart', JSON.stringify(entItems.map(item => ({ name: item.name, price: item.price, image: item.image, quantity: item.quantity, desc: item.desc }))));
+}
+
+
+function renderCartPage() {
+    const cartBody = document.getElementById('cartBody');
+    const emptyCart = document.getElementById('emptyCart');
+    const cartTable = document.getElementById('cartTable');
+    const settlement = document.getElementById('settlement');
+    const totalQty = allCartItems.reduce((sum, item) => sum + item.quantity, 0);
+    document.getElementById('cartCount').textContent = totalQty;
+    if (allCartItems.length === 0) {
+        cartTable.style.display = 'none';
+        settlement.style.display = 'none';
+        emptyCart.style.display = 'block';
+        return;
+    }
+    cartTable.style.display = 'block';
+    settlement.style.display = 'flex';
+    emptyCart.style.display = 'none';
+    cartBody.innerHTML = allCartItems.map((item, index) => `
+        <div class="cart-item-row" data-index="${index}">
+            <div class="item-check"><input type="checkbox" ${selectedItems.has(index) ? 'checked' : ''} onchange="toggleSelect(${index})"></div>
+            <div class="item-product">
+                <img src="${item.image}" alt="${item.name}" class="item-image" onerror="this.src='https://via.placeholder.com/100x100?text=商品'">
+                <div class="item-info">
+                    <div class="item-name">${item.name}</div>
+                    <span class="item-source">${item.sourceLabel}</span>
+                </div>
+            </div>
+            <div class="item-price">¥${item.price}</div>
+            <div class="item-quantity">
+                <div class="quantity-box">
+                    <button class="qty-btn" onclick="changeItemQty(${index}, -1)">-</button>
+                    <input type="number" value="${item.quantity}" min="1" onchange="setItemQty(${index}, this.value)">
+                    <button class="qty-btn" onclick="changeItemQty(${index}, 1)">+</button>
+                </div>
+            </div>
+            <div class="item-subtotal">¥${(item.price * item.quantity).toFixed(2)}</div>
+            <div class="item-action"><button class="btn-remove" onclick="removeItem(${index})">删除</button></div>
+        </div>
+    `).join('');
+    updateSettlement();
+}
+
+function toggleSelect(index) {
+    if (selectedItems.has(index)) selectedItems.delete(index);
+    else selectedItems.add(index);
+    updateSelectAllState();
+    updateSettlement();
+}
+
+function toggleSelectAll() {
+    const isChecked = event.target.checked;
+    if (isChecked) allCartItems.forEach((_, index) => selectedItems.add(index));
+    else selectedItems.clear();
+    document.getElementById('selectAll').checked = isChecked;
+    document.getElementById('selectAllBottom').checked = isChecked;
+    renderCartPage();
+}
+
+function updateSelectAllState() {
+    const allSelected = allCartItems.length > 0 && allCartItems.every((_, index) => selectedItems.has(index));
+    document.getElementById('selectAll').checked = allSelected;
+    document.getElementById('selectAllBottom').checked = allSelected;
+}
+
+function updateSettlement() {
+    let count = 0, total = 0;
+    allCartItems.forEach((item, index) => {
+        if (selectedItems.has(index)) { count += item.quantity; total += item.price * item.quantity; }
+    });
+    document.getElementById('selectedCount').textContent = count;
+    document.getElementById('totalAmount').textContent = '¥' + total.toFixed(2);
+}
+
+function changeItemQty(index, delta) {
+    if (index < 0 || index >= allCartItems.length) return;
+    allCartItems[index].quantity += delta;
+    if (allCartItems[index].quantity < 1) allCartItems[index].quantity = 1;
+    saveAllCarts();
+    renderCartPage();
+}
+
+function setItemQty(index, value) {
+    if (index < 0 || index >= allCartItems.length) return;
+    const qty = parseInt(value);
+    allCartItems[index].quantity = qty < 1 ? 1 : qty;
+    saveAllCarts();
+    renderCartPage();
+}
+
+function removeItem(index) {
+    allCartItems.splice(index, 1);
+    selectedItems.delete(index);
+    const newSelected = new Set();
+    selectedItems.forEach(i => { if (i < index) newSelected.add(i); else if (i > index) newSelected.add(i - 1); });
+    selectedItems = newSelected;
+    saveAllCarts();
+    renderCartPage();
+}
+
+function deleteSelected() {
+    if (selectedItems.size === 0) { alert('请先选择要删除的商品'); return; }
+    if (confirm('确定要删除选中的商品吗？')) {
+        Array.from(selectedItems).sort((a, b) => b - a).forEach(index => allCartItems.splice(index, 1));
+        selectedItems.clear();
+        saveAllCarts();
+        renderCartPage();
+    }
+}
+
+function checkout() {
+    if (selectedItems.size === 0) { alert('请先选择要结算的商品'); return; }
+    let total = 0;
+    allCartItems.forEach((item, index) => { if (selectedItems.has(index)) total += item.price * item.quantity; });
+    alert(`订单总额：¥${total.toFixed(2)}\n\n感谢您的购买！`);
+    Array.from(selectedItems).sort((a, b) => b - a).forEach(index => allCartItems.splice(index, 1));
+    selectedItems.clear();
+    saveAllCarts();
+    renderCartPage();
+}
+
+function loadRecommendProducts() {
+    const cartIds = allCartItems.filter(item => item.source === 'shop').map(item => item.id);
+    const recommend = products.filter(p => !cartIds.includes(p.id)).slice(0, 4);
+    const grid = document.getElementById('recommendGrid');
+    if (!grid) return;
+    grid.innerHTML = recommend.map(product => `
+        <a href="小哲优品-商品详情.html?id=${product.id}" class="product-card">
+            <img src="${product.image}" alt="${product.name}" class="product-image">
+            <div class="product-info">
+                <div class="product-name">${product.name}</div>
+                <div><span class="product-price">¥${product.price}</span><span class="product-original-price">¥${product.originalPrice}</span></div>
+            </div>
+        </a>
+    `).join('');
+}
+    </script>
+</body>
+</html>
